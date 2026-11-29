@@ -493,7 +493,7 @@ body.menu-locked #container{overflow:hidden}
         <section class="sec-intro">
           <div class="float-img">
             <div class="img-frame">
-              <img src="suasana-kerja-kolaboratif.webp" alt="Tim berdiskusi dan bekerja sama di ruang kerja">
+              <img src="suasana-kerja-kolaboratif.webp" alt="Tim berdiskusi dan bekerja sama di ruang kerja" loading="lazy" decoding="async">
               <div class="img-badge">
                 <div class="label">RUANG DOKUMENTASI</div>
                 <div class="title">Perjalanan Gagasan dan Karya</div>
@@ -733,7 +733,7 @@ body.menu-locked #container{overflow:hidden}
               </div>
               <div class="showcase-visual-col">
                 <div class="showcase-img-frame">
-                  <img src="slide/hero_4_narasumber.jpg" alt="Dokumentasi Riset Pilihan" width="480" height="310">
+                  <img src="slide/hero_4_narasumber.jpg" alt="Dokumentasi Riset Pilihan" width="480" height="310" loading="lazy" decoding="async">
                 </div>
                 <div class="showcase-content-box">
                   <h3 class="showcase-item-title">Arsip Riset &amp; Kajian Strategis</h3>
@@ -749,7 +749,7 @@ body.menu-locked #container{overflow:hidden}
               </div>
               <div class="showcase-visual-col">
                 <div class="showcase-img-frame">
-                  <img src="slide/hero_pembangunan.jpg" alt="Dokumentasi Pembangunan &amp; Perencanaan" width="480" height="310">
+                  <img src="slide/hero_pembangunan.jpg" alt="Dokumentasi Pembangunan &amp; Perencanaan" width="480" height="310" loading="lazy" decoding="async">
                 </div>
                 <div class="showcase-content-box">
                   <h3 class="showcase-item-title">Catatan Pembangunan &amp; Perencanaan</h3>
@@ -765,7 +765,7 @@ body.menu-locked #container{overflow:hidden}
               </div>
               <div class="showcase-visual-col">
                 <div class="showcase-img-frame">
-                  <img src="1000007538.png" alt="Dokumentasi Ruang Digital" width="480" height="310">
+                  <img src="1000007538.png" alt="Dokumentasi Ruang Digital" width="480" height="310" loading="lazy" decoding="async">
                 </div>
                 <div class="showcase-content-box">
                   <h3 class="showcase-item-title">Dinamika Ruang Digital &amp; Kanal</h3>
@@ -781,7 +781,7 @@ body.menu-locked #container{overflow:hidden}
               </div>
               <div class="showcase-visual-col">
                 <div class="showcase-img-frame">
-                  <img src="slide/hero_berbagi_sesama.jpg" alt="Dokumentasi Karya Visual" width="480" height="310">
+                  <img src="slide/hero_berbagi_sesama.jpg" alt="Dokumentasi Karya Visual" width="480" height="310" loading="lazy" decoding="async">
                 </div>
                 <div class="showcase-content-box">
                   <h3 class="showcase-item-title">Koleksi Karya Visual &amp; Infografis</h3>
@@ -797,7 +797,7 @@ body.menu-locked #container{overflow:hidden}
               </div>
               <div class="showcase-visual-col">
                 <div class="showcase-img-frame">
-                  <img src="1000007373.png" alt="Langkah Perluasan dan Visi" width="480" height="310">
+                  <img src="1000007373.png" alt="Langkah Perluasan dan Visi" width="480" height="310" loading="lazy" decoding="async">
                 </div>
                 <div class="showcase-content-box">
                   <h3 class="showcase-item-title">Langkah Perluasan &amp; Visi Masa Depan</h3>
@@ -1199,8 +1199,11 @@ function onClick(e){
 }
 function onKeydown(e){ if(e.key === "Escape") closeMenu(); }
 function onResize(){
-  if(window.innerWidth <= 768) return;
-  updateScale(); applyZoom(); measureContentHeight(); measureNavPositions();
+  if(window.innerWidth <= 768 || state.layoutFrame) return;
+  state.layoutFrame = requestAnimationFrame(function(){
+    state.layoutFrame = 0;
+    updateScale(); applyZoom(); measureContentHeight(); measureNavPositions();
+  });
 }
 
 function init(){
@@ -1215,14 +1218,13 @@ function init(){
   document.addEventListener("click", onClick);
   document.addEventListener("keydown", onKeydown);
   window.addEventListener("resize", onResize);
-  window.addEventListener("orientationchange", function(){ setTimeout(onResize, 100); });
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(window.innerWidth > 768) measureNavPositions(); });
-  setTimeout(onResize, 100);
-  setTimeout(onResize, 500);
+  window.addEventListener("orientationchange", onResize);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
 }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
 else init();
 })();
 </script>
+<script src="proteksi-gambar.js" defer></script>
 </body>
 </html>
