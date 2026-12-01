@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Infotrink — Media Informasi &amp; Penjelasan</title>
+<meta name="description" content="INFOTRINK — satu wadah untuk perjalanan gagasan dan berbagai karya. Menghimpun informasi dan dokumentasi di beragam bidang, dirangkum dari awal mula hingga pengembangannya.">
+<meta name="theme-color" content="#81F6EF">
+<link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" sizes="any">
+<link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" type="image/png" sizes="32x32">
+<link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ VARIABEL & DASAR ============ */
+:root{
+  --teal-deep:#0B3B3A;
+  --teal:#0B6E6A;
+  --teal-soft:#5B7A78;
+  --cyan:#81F6EF;
+  --gold:#D9B45B;
+  --ink:#1F2937;
+  --font:'Open Sans','Segoe UI',Tahoma,sans-serif;
+  --bg-grad:linear-gradient(180deg,#81F6EF 0%,#9CF4ED 22%,#B2FBF6 45%,#CFFCF6 68%,#E1FFFD 88%,#E8FEFC 100%);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--cyan);color:var(--teal-deep);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
+#container{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;background:var(--bg-grad)}
+body.menu-locked #container{overflow:hidden}
+#wrapper{width:100%;position:relative;overflow:hidden}
+#content{position:absolute;top:0;left:0;width:1280px;transform-origin:top left}
+
+@keyframes marqueeHero{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ============ HERO SLIDE ============ */
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg-grad)}
+.hero-dim{transition:opacity .3s ease}
+.slide.menu-open .hero-dim{opacity:.22;pointer-events:none}
+
+.site-header{position:absolute;top:32px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+.logo-pill{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.12);border:1px solid rgba(255,255,255,.6);text-decoration:none;cursor:pointer}
+.logo-pill .icon{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(11,59,58,.15))}
+.logo-pill .text{width:125px;height:40px;object-fit:contain}
+.site-nav{display:flex;align-items:center;gap:32px;padding:10px 26px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.10)}
+.nav-link{font-size:15px;font-weight:600;color:var(--teal-deep);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;letter-spacing:.2px;cursor:pointer;display:inline-block;transition:color .2s,border-color .2s}
+.nav-link:hover{color:var(--teal)}
+.nav-link.on{font-weight:700;color:var(--teal);border-bottom-color:var(--teal)}
+
+.hero-text{position:absolute;left:70px;top:150px;width:560px;z-index:5}
+.hero-title{font-weight:800;font-size:32px;line-height:1.3;color:var(--teal-deep);letter-spacing:-.5px;text-transform:uppercase;margin:0;text-align:left}
+.hero-quote{display:flex;align-items:flex-start;margin-top:44px;gap:10px}
+.hero-quote img{flex-shrink:0;width:58px;height:48px;margin-top:-8px;object-fit:contain;user-select:none}
+.hero-quote p{font-weight:400;font-size:16.5px;line-height:1.6;color:var(--ink);text-align:justify;text-justify:inter-word;width:470px;margin:0}
+.hero-actions{display:flex;justify-content:space-between;align-items:center;margin-top:52px;margin-left:58px;width:470px;position:relative;z-index:10}
+.btn-image{position:relative;display:inline-flex;align-items:center;height:44px;cursor:pointer;text-decoration:none;z-index:5}
+.btn-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0}
+.btn-image span{position:relative;z-index:1;font-size:16px;font-weight:700;color:#1a1a1a;letter-spacing:.3px;pointer-events:none}
+.btn-telusuri{justify-content:flex-end;padding-right:40px;padding-left:60px}
+.btn-kenali{justify-content:flex-start;padding-left:40px;padding-right:60px}
+
+.hero-marquee{margin-top:44px;margin-left:58px;width:470px;padding:10px 0;background:rgba(11,110,106,.07);border-radius:999px;border:1px solid rgba(11,110,106,.22);overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}
+.hero-marquee-inner{display:inline-flex;align-items:center;animation:marqueeHero 40s linear infinite;will-change:transform}
+.hm-group{display:inline-flex;align-items:center}
+.hm-item{display:inline-flex;align-items:center}
+.hm-text{font-size:12px;font-weight:600;letter-spacing:2px;color:rgba(11,110,106,.85);padding:0 22px;white-space:nowrap}
+.hm-dot{color:rgba(11,110,106,.4);font-size:11px;margin:0 5px}
+
+.hero-photos{position:absolute;left:660px;top:150px;width:550px;height:555px;z-index:3}
+.photo-card{position:absolute;width:256px;height:256px}
+.photo-card::before{content:"";position:absolute;top:18px;left:-18px;width:100%;height:100%;background:linear-gradient(135deg,#0B6E6A,#5B7A78);border-radius:18px;opacity:.3}
+.photo-frame{position:relative;width:100%;height:100%;padding:8px;background:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.36) 55%,rgba(129,246,239,.38));border:1px solid rgba(255,255,255,.7);border-radius:18px;box-shadow:0 8px 22px rgba(11,59,58,.12);backdrop-filter:blur(6px)}
+.photo-frame img{width:240px;height:240px;object-fit:cover;border-radius:12px;display:block}
+.photo-tl{top:0;left:0}
+.photo-tr{top:20px;left:294px}
+.photo-bl{top:279px;left:0}
+.photo-br{top:299px;left:294px}
+
+/* ============ DAFTAR ISI OVERLAY ============ */
+.overlay-menu{position:absolute;inset:0;visibility:hidden;pointer-events:none;transition:visibility 0s linear .7s}
+.overlay-menu.open{visibility:visible;transition-delay:0s}
+.overlay-menu.open .ov-box,.overlay-menu.open .ov-x{pointer-events:auto}
+.ov-svg{position:absolute;inset:0;pointer-events:none;z-index:20}
+.ov-dot-start,.ov-dot-end{fill:var(--teal);opacity:0;transform:scale(0);transform-origin:center;transform-box:fill-box;transition:opacity .25s ease,transform .25s ease}
+.ov-dot-end{transition-delay:.1s}
+.ov-dot-start{transition-delay:.4s}
+.overlay-menu.open .ov-dot-start{opacity:1;transform:scale(1);transition-delay:.05s}
+.overlay-menu.open .ov-dot-end{opacity:1;transform:scale(1);transition-delay:.4s}
+.ov-line{stroke:var(--teal);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s ease;transition-delay:.15s}
+.overlay-menu.open .ov-line{stroke-dashoffset:0;transition-delay:.1s}
+
+/* Transisi perpindahan garis daftar isi saat sub menu dipilih */
+.overlay-menu.selecting-target .ov-line,
+.overlay-menu.selecting-target .ov-dot-start,
+.overlay-menu.selecting-target .ov-dot-end{
+  transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .28s ease;
+}
+.overlay-menu.selecting-target .ov-box{
+  opacity:0;
+  transform:scaleY(.86) translateY(14px);
+  transition:opacity .32s ease,transform .35s ease;
+}
+.overlay-menu.selecting-target .ov-x{
+  opacity:0;
+  transform:scale(.4);
+  transition:opacity .25s ease,transform .25s ease;
+}
+
+.ov-box{position:absolute;left:70px;top:130px;width:1140px;height:560px;background:rgba(255,255,255,.98);border-radius:0 0 20px 20px;box-shadow:0 12px 40px rgba(11,59,58,0.22);z-index:15;padding:28px 36px;overflow-y:auto;opacity:0;transform:scaleY(0);transform-origin:center top;transition:opacity .4s ease,transform .4s ease;transition-delay:.05s}
+.overlay-menu.open .ov-box{opacity:1;transform:scaleY(1);transition-delay:.25s}
+.ov-head{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
+.overlay-menu.open .ov-head{opacity:1;transform:translateY(0);transition-delay:.45s}
+.ov-h2{font-size:30px;font-weight:800;color:var(--teal-deep);margin:0;letter-spacing:-.3px}
+.ov-desc{font-size:15px;color:var(--teal-soft);margin:4px 0 0;font-weight:500}
+.ov-divider{height:2px;background:linear-gradient(90deg,var(--teal),rgba(11,110,106,.1));margin:14px 0 18px;opacity:0;transform:scaleX(0);transform-origin:left center;transition:opacity .25s ease,transform .35s ease}
+.overlay-menu.open .ov-divider{opacity:1;transform:scaleX(1);transition-delay:.5s}
+.ov-cards{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px}
+.ov-card{padding:16px 18px;background:linear-gradient(135deg,#F0FAF8,#DCF3EC);border-radius:14px;border:1px solid rgba(11,110,106,.15);opacity:0;transform:translateY(20px);transition:all .3s ease;box-shadow:0 4px 14px rgba(11,59,58,.05)}
+.ov-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(11,59,58,.12);border-color:var(--teal)}
+.overlay-menu.open .ov-card{opacity:1;transform:translateY(0);transition-delay:var(--d,0s)}
+.ov-num{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:rgba(11,110,106,.1);padding:3px 9px;border-radius:6px;margin-bottom:8px;letter-spacing:.5px}
+.ov-title{font-size:15.5px;font-weight:700;color:var(--teal-deep);min-height:40px;line-height:1.35}
+.ov-status{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:12px;font-weight:700;margin-top:10px;letter-spacing:.3px;border:none;cursor:pointer;transition:background .2s,transform .2s}
+.ov-status:hover{background:var(--teal-deep);transform:translateX(2px)}
+.ov-x{position:absolute;left:1154px;top:146px;width:38px;height:38px;border-radius:50%;background:var(--teal-deep);color:#fff;border:none;font-family:var(--font);font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:18;opacity:0;transform:scale(0) rotate(-90deg);box-shadow:0 4px 12px rgba(11,59,58,.25);transition:opacity .25s,transform .25s,background .2s}
+.overlay-menu.open .ov-x{opacity:1;transform:scale(1) rotate(0);transition-delay:.55s}
+.overlay-menu.open .ov-x:hover{background:#d32f2f;transform:scale(1.1) rotate(0);transition-delay:0s}
+
+/* ============ HALAMAN ISI BARU: MEDIA INFORMASI & PENJELASAN ============ */
+.sections{position:relative;width:1280px}
+.pill-badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--teal);background:rgba(11,110,106,.1);border:1px solid rgba(11,110,106,.22);padding:6px 14px;border-radius:999px;letter-spacing:1.2px;text-transform:uppercase}
+
+/* Banner Split Asimetris + Panel Metrik */
+.mip-hero{
+  padding:58px 80px 54px;
+  background:#fff;
+  border-top:3px solid var(--teal);
+  display:grid;
+  grid-template-columns:1.25fr .85fr;
+  gap:40px;
+  align-items:stretch;
+}
+.mip-hero-left h2{
+  font-size:29px;
+  font-weight:800;
+  color:var(--teal-deep);
+  margin:14px 0 14px;
+  line-height:1.28;
+  letter-spacing:.2px;
+  text-transform:uppercase;
+}
+.mip-hero-left p{
+  font-size:15.5px;
+  line-height:1.78;
+  color:var(--ink);
+  margin:0 0 22px;
+  text-align:justify;
+  text-justify:inter-word;
+}
+.mip-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.mip-chip{
+  padding:7px 14px;
+  border-radius:10px;
+  background:#F2FBF9;
+  border:1px solid rgba(11,110,106,.18);
+  font-size:12px;
+  font-weight:700;
+  color:var(--teal-deep);
+}
+
+.mip-hero-right{
+  background:linear-gradient(155deg,#0B3B3A 0%,#0E5B58 100%);
+  border-radius:22px;
+  padding:28px;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:0 14px 32px rgba(11,59,58,.18);
+  position:relative;
+  overflow:hidden;
+}
+.mip-hero-right::after{
+  content:"";
+  position:absolute;
+  right:-36px;
+  bottom:-36px;
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(129,246,239,.25),transparent 70%);
+  pointer-events:none;
+}
+.mip-panel-kicker{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  color:var(--cyan);
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.mip-panel-title{
+  font-size:20px;
+  font-weight:800;
+  margin:0 0 10px;
+  line-height:1.3;
+}
+.mip-panel-sub{
+  font-size:13px;
+  line-height:1.6;
+  color:rgba(255,255,255,.82);
+  margin:0 0 18px;
+}
+.mip-stat-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  position:relative;
+  z-index:1;
+}
+.mip-stat-box{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(129,246,239,.24);
+  border-radius:14px;
+  padding:14px;
+}
+.mip-stat-num{
+  display:block;
+  font-size:22px;
+  font-weight:800;
+  color:var(--gold);
+  line-height:1.1;
+  margin-bottom:4px;
+}
+.mip-stat-lbl{
+  display:block;
+  font-size:11.5px;
+  color:rgba(255,255,255,.85);
+  line-height:1.35;
+}
+
+/* Matriks Format & Pendekatan Penyajian (4 Kartu Visual Berbeda) */
+.mip-formats{
+  padding:56px 80px;
+  background:linear-gradient(180deg,#F5FCFA 0%,#FFFFFF 100%);
+  border-top:1px solid rgba(11,110,106,.12);
+  border-bottom:1px solid rgba(11,110,106,.12);
+}
+.mip-sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  margin-bottom:32px;
+  padding-bottom:18px;
+  border-bottom:1px solid rgba(11,110,106,.14);
+}
+.mip-sec-head h3{
+  font-size:24px;
+  font-weight:800;
+  color:var(--teal-deep);
+  margin:10px 0 0;
+  text-transform:uppercase;
+}
+.mip-sec-head p{
+  max-width:460px;
+  margin:0;
+  font-size:14px;
+  line-height:1.65;
+  color:#3E625F;
+}
+
+.mip-bento{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.mip-format-card{
+  background:#fff;
+  border:1px solid rgba(11,110,106,.16);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 8px 24px rgba(11,59,58,.06);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.mip-format-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 30px rgba(11,59,58,.11);
+  border-color:var(--teal);
+}
+.mip-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+.mip-icon-badge{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:#E8F8F5;
+  border:1px solid rgba(11,110,106,.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--teal);
+  font-weight:800;
+  font-size:13px;
+}
+.mip-meter{
+  font-size:11px;
+  font-weight:800;
+  color:var(--teal-soft);
+  letter-spacing:.6px;
+}
+.mip-format-card h4{
+  font-size:17px;
+  font-weight:800;
+  color:var(--teal-deep);
+  margin:0 0 8px;
+}
+.mip-format-card p{
+  font-size:13.5px;
+  line-height:1.65;
+  color:var(--ink);
+  margin:0 0 16px;
+}
+.mip-bar-track{
+  height:6px;
+  border-radius:999px;
+  background:#E6F2F0;
+  overflow:hidden;
+}
+.mip-bar-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+}
+
+/* Split Komposisi: Alur Pengolahan Penjelasan & Standar Kejelasan */
+.mip-workflow{
+  padding:58px 80px 68px;
+  background:#fff;
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:36px;
+  align-items:start;
+}
+.mip-steps{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-top:18px;
+}
+.mip-step{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  padding:16px 18px;
+  border-radius:16px;
+  background:#F7FCFB;
+  border:1px solid rgba(11,110,106,.14);
+}
+.mip-step-idx{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:var(--teal-deep);
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.mip-step strong{
+  display:block;
+  font-size:15px;
+  color:var(--teal-deep);
+  margin-bottom:4px;
+}
+.mip-step span{
+  display:block;
+  font-size:13px;
+  line-height:1.6;
+  color:#426360;
+}
+
+.mip-showcase-box{
+  background:linear-gradient(145deg,#0B3B3A 0%,#0C524F 100%);
+  border-radius:22px;
+  padding:26px;
+  color:#fff;
+  box-shadow:0 14px 34px rgba(11,59,58,.16);
+}
+.mip-preview-media{
+  width:100%;
+  height:230px;
+  border-radius:16px;
+  overflow:hidden;
+  border:2px solid rgba(129,246,239,.35);
+  margin-bottom:20px;
+}
+.mip-preview-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.mip-checklist{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:14px;
+}
+.mip-check-item{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;
+  padding:12px 14px;
+}
+.mip-check-item strong{
+  display:block;
+  font-size:12.5px;
+  color:var(--cyan);
+  margin-bottom:3px;
+}
+.mip-check-item span{
+  display:block;
+  font-size:12px;
+  line-height:1.5;
+  color:rgba(255,255,255,.84);
+}
+
+/* Footer Ringkas Penutup */
+.mip-footer-bar{
+  padding:24px 80px;
+  background:var(--teal-deep);
+  color:rgba(255,255,255,.82);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  font-size:12.5px;
+}
+.mip-footer-bar strong{
+  color:#fff;
+}
+
+/* =========================================================
+   MEDIA QUERY RESPONSIVE KHUSUS PERANGKAT HP (MAX 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  body { overflow: auto !important; }
+  #container { position: relative !important; inset: auto !important; height: auto !important; overflow: visible !important; }
+  #wrapper { height: auto !important; overflow: visible !important; }
+  #content { position: relative !important; width: 100% !important; transform: none !important; zoom: 1 !important; }
+
+  .slide { width: 100% !important; height: auto !important; padding: 20px 20px 40px !important; }
+  .site-header { position: relative !important; top: 0 !important; left: 0 !important; right: 0 !important; flex-direction: column !important; align-items: stretch !important; gap: 15px; padding: 0 !important; margin-bottom: 25px; }
+  .site-nav { width: 100% !important; justify-content: space-between !important; gap: 8px; padding: 10px 14px; overflow-x: auto; }
+  .nav-link { font-size: 12.5px !important; white-space: nowrap; }
+
+  .hero-text { position: relative !important; left: 0 !important; top: 0 !important; width: 100% !important; margin-top: 10px; }
+  .hero-title { font-size: 24px !important; text-align: left !important; }
+  .hero-quote { width: 100% !important; margin-top: 20px; }
+  .hero-quote p { width: 100% !important; font-size: 14.5px !important; }
+  .hero-actions { width: 100% !important; margin-left: 0 !important; margin-top: 20px; justify-content: space-between; gap: 10px; }
+  .btn-image { flex: 1; justify-content: center !important; padding: 0 !important; height: 42px; }
+  .btn-image span { font-size: 14px !important; }
+  .hero-marquee { width: 100% !important; margin-left: 0 !important; margin-top: 20px; }
+
+  .hero-photos { position: relative !important; left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 12px; margin-top: 25px; }
+  .photo-card { position: relative !important; width: 100% !important; height: auto !important; aspect-ratio: 1; top: 0 !important; left: 0 !important; }
+  .photo-frame img { width: 100% !important; height: 100% !important; }
+
+  .sections { width: 100% !important; }
+  .mip-hero, .mip-formats, .mip-workflow { padding: 36px 20px !important; grid-template-columns: 1fr !important; }
+  .mip-sec-head { flex-direction: column !important; align-items: flex-start !important; }
+  .mip-bento { grid-template-columns: 1fr !important; }
+  .mip-checklist { grid-template-columns: 1fr !important; }
+  .mip-footer-bar { padding: 20px !important; flex-direction: column !important; align-items: flex-start !important; }
+
+  .overlay-menu { position: fixed !important; }
+  .ov-box { left: 16px !important; top: 30px !important; width: calc(100% - 32px) !important; height: auto !important; max-height: 85vh !important; overflow-y: auto !important; padding: 24px 18px !important; }
+  .ov-x { left: auto !important; right: 16px !important; top: 16px !important; z-index: 30 !important; }
+  .ov-cards { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .ov-card { width: 100% !important; }
+  .ov-svg { display: none !important; }
+}
+</style>
+</head>
+<body>
+<main id="container">
+  <div id="wrapper">
+    <div id="content">
+
+      <!-- ============ HERO ============ -->
+      <div class="slide" data-slide>
+        <div class="hero-dim">
+          <header class="site-header">
+            <a class="logo-pill" href="#" data-nav="Beranda">
+              <img class="icon" src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK">
+              <img class="text" src="Logo 3D Glossy INFOTRINK Kuning Biru.png" alt="INFOTRINK">
+            </a>
+            <nav class="site-nav">
+              <a class="nav-link" href="#" data-nav="Beranda">Beranda</a>
+              <a class="nav-link" href="#" data-nav="Publikasi">Publikasi</a>
+              <a class="nav-link" href="#" data-nav="Informasi">Informasi</a>
+              <a class="nav-link" href="#" data-nav="Galeri">Galeri</a>
+              <a class="nav-link" href="#" data-nav="Mengenal INFOTRINK"><span translate="no">Mengenal INFOTRINK</span></a>
+            </nav>
+          </header>
+
+          <div class="hero-text">
+            <h1 class="hero-title">Satu Wadah untuk Perjalanan<br>Gagasan dan Berbagai Karya</h1>
+            <div class="hero-quote">
+              <img src="tanda-kutip-biru.png" alt="">
+              <p><span translate="no">INFOTRINK</span> menghimpun informasi dan dokumentasi di beragam bidang, dirangkum mulai dari awal mula, perencanaan, sampai perwujudan dan pengembangannya — semuanya tertata rapi dan terus diperbarui, sehingga perjalanan di balik setiap gagasan dan karya dapat dikenali dengan jelas.</p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn-image btn-telusuri" href="telusuri.html"><img src="tombol-kiri.png" alt=""><span>Telusuri</span></a>
+              <a class="btn-image btn-kenali" href="mengenal-infotrink.html"><img src="tombol-kanan.png" alt=""><span>Kenali</span></a>
+            </div>
+            <div class="hero-marquee" aria-label="Instagram @jri_munawar, Twitter @Jri_munawar, Bagian dari jaringan JRI MUNAWAR GROUP">
+              <div class="hero-marquee-inner">
+                <span class="hm-group">
+                  <span class="hm-item"><span class="hm-text">Instagram @jri_munawar</span><span class="hm-dot">•</span></span>
+                  <span class="hm-item"><span class="hm-text">Twitter @Jri_munawar</span><span class="hm-dot">•</span></span>
+                  <span class="hm-item"><span class="hm-text">Bagian dari jaringan JRI MUNAWAR GROUP</span><span class="hm-dot">•</span></span>
+                </span>
+                <span class="hm-group" aria-hidden="true">
+                  <span class="hm-item"><span class="hm-text">Instagram @jri_munawar</span><span class="hm-dot">•</span></span>
+                  <span class="hm-item"><span class="hm-text">Twitter @Jri_munawar</span><span class="hm-dot">•</span></span>
+                  <span class="hm-item"><span class="hm-text">Bagian dari jaringan JRI MUNAWAR GROUP</span><span class="hm-dot">•</span></span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-photos">
+            <div class="photo-card photo-tl"><div class="photo-frame"><img src="Logo 3D Glossy INFOTRINK Kuning Biru.png" alt="Logo INFOTRINK"></div></div>
+            <div class="photo-card photo-tr"><div class="photo-frame"><img src="slide/hero_4_narasumber.jpg" alt="Narasumber menyampaikan penjelasan saat sesi wawancara" width="240" height="240"></div></div>
+            <div class="photo-card photo-bl"><div class="photo-frame"><img src="slide/hero_berbagi_sesama.jpg" alt="Relawan menyerahkan bantuan kepada warga dalam kegiatan berbagi bersama" width="240" height="240"></div></div>
+            <div class="photo-card photo-br"><div class="photo-frame"><img src="slide/hero_pembangunan.jpg" alt="Petugas memeriksa denah pembangunan di lokasi proyek konstruksi" width="240" height="240"></div></div>
+          </div>
+        </div>
+
+        <div class="overlays" data-overlays></div>
+      </div>
+
+      <!-- ============ HALAMAN ISI: MEDIA INFORMASI & PENJELASAN ============ -->
+      <div class="sections" id="halaman-media-informasi">
+
+        <!-- BLOK 1: SPLIT HERO + PANEL RINGKASAN STRUKTUR -->
+        <section class="mip-hero">
+          <div class="mip-hero-left">
+            <span class="pill-badge">PUBLIKASI • MEDIA INFORMASI &amp; PENJELASAN</span>
+            <h2>Menyusun Penjelasan yang Jernih dan Kontekstual</h2>
+            <p>
+              Halaman ini menghimpun penjelasan terstruktur mengenai cara informasi, latar belakang proses, serta tahapan perkembangan dikemas agar mudah dipahami pembaca. Setiap uraian disusun dengan konteks yang jelas—menempatkan gagasan, rencana, dan realisasi pada porsinya masing-masing tanpa sensasi berlebihan.
+            </p>
+            <div class="mip-tags">
+              <span class="mip-chip">Penjelasan Berbasis Konteks</span>
+              <span class="mip-chip">Alur Narasi Bertahap</span>
+              <span class="mip-chip">Dokumentasi Terkelola</span>
+              <span class="mip-chip">Pembaruan Berkala</span>
+            </div>
+          </div>
+
+          <aside class="mip-hero-right">
+            <div>
+              <div class="mip-panel-kicker">ARSITEKTUR INFORMASI</div>
+              <h3 class="mip-panel-title">Kerangka Penyajian Materi</h3>
+              <p class="mip-panel-sub">
+                Dirancang agar setiap penjelasan memiliki titik pijak, urutan logika, serta bentuk penyajian yang sesuai dengan karakter topik.
+              </p>
+            </div>
+            <div class="mip-stat-grid">
+              <div class="mip-stat-box">
+                <span class="mip-stat-num">04</span>
+                <span class="mip-stat-lbl">Format utama penyajian materi penjelasan</span>
+              </div>
+              <div class="mip-stat-box">
+                <span class="mip-stat-num">03</span>
+                <span class="mip-stat-lbl">Tahap kurasi dari bahan mentah ke uraian</span>
+              </div>
+              <div class="mip-stat-box">
+                <span class="mip-stat-num">100%</span>
+                <span class="mip-stat-lbl">Berpijak pada tahapan proses yang tercatat</span>
+              </div>
+              <div class="mip-stat-box">
+                <span class="mip-stat-num">AKTIF</span>
+                <span class="mip-stat-lbl">Disesuaikan seiring perkembangan terkini</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- BLOK 2: MATRIKS 4 FORMAT MEDIA INFORMASI -->
+        <section class="mip-formats">
+          <div class="mip-sec-head">
+            <div>
+              <span class="pill-badge">VARIASI FORMAT PENYAJIAN</span>
+              <h3>Empat Bentuk Media Penjelasan</h3>
+            </div>
+            <p>
+              Tidak semua informasi paling efektif disampaikan lewat satu format saja. Setiap media dipilih sesuai kebutuhan ketepatan dan daya tangkap pembaca.
+            </p>
+          </div>
+
+          <div class="mip-bento">
+            <article class="mip-format-card">
+              <div>
+                <div class="mip-card-top">
+                  <span class="mip-icon-badge">TXT</span>
+                  <span class="mip-meter">URAIAN UTAMA</span>
+                </div>
+                <h4>Penjelasan Naratif</h4>
+                <p>Mengurai latar belakang, hubungan antar-tahap, serta alasan di balik sebuah proses secara runtut dan mudah diikuti.</p>
+              </div>
+              <div class="mip-bar-track"><div class="mip-bar-fill" style="width:92%"></div></div>
+            </article>
+
+            <article class="mip-format-card">
+              <div>
+                <div class="mip-card-top">
+                  <span class="mip-icon-badge">VIS</span>
+                  <span class="mip-meter">PEMETAAN POLA</span>
+                </div>
+                <h4>Bagan &amp; Visual</h4>
+                <p>Memperjelas struktur, alur kerja, dan keterkaitan komponen melalui tata letak visual yang ringkas dan terukur.</p>
+              </div>
+              <div class="mip-bar-track"><div class="mip-bar-fill" style="width:84%"></div></div>
+            </article>
+
+            <article class="mip-format-card">
+              <div>
+                <div class="mip-card-top">
+                  <span class="mip-icon-badge">DOC</span>
+                  <span class="mip-meter">JEJAK ARSIP</span>
+                </div>
+                <h4>Catatan Dokumentasi</h4>
+                <p>Merekam perubahan, penyesuaian arah, dan status perkembangan dari waktu ke waktu agar tidak kehilangan jejak awal.</p>
+              </div>
+              <div class="mip-bar-track"><div class="mip-bar-fill" style="width:88%"></div></div>
+            </article>
+
+            <article class="mip-format-card">
+              <div>
+                <div class="mip-card-top">
+                  <span class="mip-icon-badge">REF</span>
+                  <span class="mip-meter">RUJUKAN TERBUKA</span>
+                </div>
+                <h4>Ringkasan &amp; Tautan</h4>
+                <p>Menghubungkan uraian ringkas dengan sumber atau bagian terkait sehingga pembaca dapat menelusuri lebih dalam.</p>
+              </div>
+              <div class="mip-bar-track"><div class="mip-bar-fill" style="width:78%"></div></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- BLOK 3: ALUR PENYUSUNAN & PANEL STANDAR KUALITAS -->
+        <section class="mip-workflow">
+          <div>
+            <span class="pill-badge">ALUR PENGOLAHAN</span>
+            <h3 style="font-size:24px;font-weight:800;color:var(--teal-deep);margin:10px 0 0;text-transform:uppercase;">Cara Materi Penjelasan Disusun</h3>
+            <div class="mip-steps">
+              <div class="mip-step">
+                <div class="mip-step-idx">01</div>
+                <div>
+                  <strong>Penghimpunan &amp; Pemilahan Pokok Bahasan</strong>
+                  <span>Catatan awal, rencana, dan informasi pendukung dikumpulkan serta dipisahkan berdasarkan konteks bidangnya.</span>
+                </div>
+              </div>
+              <div class="mip-step">
+                <div class="mip-step-idx">02</div>
+                <div>
+                  <strong>Penyusunan Struktur &amp; Bahasa Penjelasan</strong>
+                  <span>Materi dirangkai ke dalam bagian yang logis dengan bahasa yang lugas, jelas, dan mudah dipahami.</span>
+                </div>
+              </div>
+              <div class="mip-step">
+                <div class="mip-step-idx">03</div>
+                <div>
+                  <strong>Penyelarasan &amp; Pembaruan Berkelanjutan</strong>
+                  <span>Isi diperiksa kembali dan diperbarui saat terjadi perkembangan baru agar tetap relevan dengan kondisi berjalan.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mip-showcase-box">
+            <div class="mip-preview-media">
+              <img src="slide/hero_4_narasumber.jpg" alt="Penyampaian penjelasan dan dokumentasi informasi">
+            </div>
+            <span class="mip-panel-kicker">STANDAR PENYAJIAN</span>
+            <h4 class="mip-panel-title" style="margin-bottom:6px;">Kejelasan, Ketepatan, dan Kesinambungan</h4>
+            <p class="mip-panel-sub" style="margin-bottom:0;">
+              Setiap materi informasi diarahkan agar tidak sekadar tampil sebagai potongan teks lepas, melainkan bagian dari catatan yang saling terhubung.
+            </p>
+            <div class="mip-checklist">
+              <div class="mip-check-item">
+                <strong>Konteks Jelas</strong>
+                <span>Menyebutkan posisi materi apakah masih berupa rancangan atau telah berjalan.</span>
+              </div>
+              <div class="mip-check-item">
+                <strong>Susunan Rapi</strong>
+                <span>Memisahkan inti gagasan, alur proses, dan rincian pendukung secara tertib.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="mip-footer-bar">
+          <div><strong>INFOTRINK</strong> — Media Informasi &amp; Penjelasan</div>
+          <div>Disusun terstruktur untuk dokumentasi dan pemahaman yang berkelanjutan.</div>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+var $ = function(s,c){ return (c||document).querySelector(s); };
+var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function brand(s){
+  var parts = String(s).split("INFOTRINK"), out = "";
+  for(var i=0;i<parts.length;i++){ out += esc(parts[i]); if(i<parts.length-1) out += '<span translate="no">INFOTRINK</span>'; }
+  return out;
+}
+
+var SUB_MENUS = {
+  Publikasi:{ description:"Pusat seluruh konten yang diterbitkan.", items:["Media Informasi & Penjelasan","Hasil Riset dan Penelitian","Kajian dan Analisis","Laporan & Catatan Perkembangan","Data dan Referensi","Gagasan & Konsep Pengembangan"] },
+  Informasi:{ description:"Pengelompokan informasi berdasarkan bidang.", items:["Media Digital","Pembangunan","Personal","Bidang lainnya"] },
+  Galeri:{ description:"Arsip visual dan dokumentasi.", items:["Dokumentasi riset","Dokumentasi media digital","Dokumentasi pembangunan","Dokumentasi personal","Visual dan infografis"] },
+  "Mengenal INFOTRINK":{ description:"Menjelaskan konsep dan keberadaan INFOTRINK sebagai sebuah wadah, bukan profil perusahaan atau lembaga.", items:["Pengenalan INFOTRINK","Latar Belakang","Tujuan dan Fungsi","Ruang Lingkup","Prinsip Pengelolaan"] }
+};
+var NAV_X = { Publikasi:910, Informasi:1000, Galeri:1085, "Mengenal INFOTRINK":1190 };
+
+var state = { activeMenu:null, lastActiveMenu:null, scale:0, navPositions:{}, layoutFrame:0, isTransitioningSubmenu:false };
+
+function renderOverlays(){
+  var host = $("[data-overlays]"); if(!host) return;
+  var html = "";
+  for(var menu in SUB_MENUS){
+    var data = SUB_MENUS[menu];
+    var x = NAV_X[menu] || 910;
+    var path = "M "+x+" 78 L "+x+" 130 L 70 130";
+    var cards = "";
+    for(var i=0;i<data.items.length;i++){
+      var itemTitle = data.items[i];
+      var delay = (0.55 + i*0.06).toFixed(2);
+      var isMediaInfo = (itemTitle === "Media Informasi & Penjelasan");
+      cards += '<div class="ov-card" style="--d:'+delay+'s">'
+        + '<span class="ov-num">'+String(i+1).padStart(2,"0")+'</span>'
+        + '<div class="ov-title">'+brand(itemTitle)+'</div>'
+        + (isMediaInfo
+            ? '<button type="button" class="ov-status" data-open-media-info>Buka Halaman</button>'
+            : '<span class="ov-status">Buka Halaman</span>')
+        + '</div>';
+    }
+    html += '<div class="overlay-menu" data-menu="'+esc(menu)+'">'
+      + '<svg class="ov-svg" width="1280" height="720" aria-hidden="true">'
+      + '<circle class="ov-dot-start" cx="'+x+'" cy="78" r="5"></circle>'
+      + '<path class="ov-line" d="'+path+'" pathLength="1"></path>'
+      + '<circle class="ov-dot-end" cx="70" cy="130" r="5"></circle>'
+      + '</svg>'
+      + '<div class="ov-box">'
+      + '<div class="ov-head"><h2 class="ov-h2">'+brand(menu)+'</h2><p class="ov-desc">'+esc(data.description)+'</p></div>'
+      + '<div class="ov-divider"></div>'
+      + '<div class="ov-cards">'+cards+'</div>'
+      + '</div>'
+      + '<button class="ov-x" data-close aria-label="Tutup daftar isi">\u2715</button>'
+      + '</div>';
+  }
+  host.innerHTML = html;
+}
+
+function updateScale(){
+  if(window.innerWidth <= 768) return;
+  var el = $("#container"); if(!el) return;
+  state.scale = Math.max(el.clientWidth/1280, 0.5);
+}
+function applyZoom(){
+  if(window.innerWidth <= 768) return;
+  var c = $("#content"); if(c && state.scale>0) c.style.zoom = state.scale;
+}
+function measureContentHeight(){
+  if(window.innerWidth <= 768) return;
+  var c = $("#content"); if(!c) return;
+  var h = c.scrollHeight * state.scale;
+  if(h>0){ var w=$("#wrapper"); if(w) w.style.height = h+"px"; }
+}
+function measureNavPositions(){
+  if(window.innerWidth <= 768) return;
+  var slide = $("[data-slide]"); if(!slide) return;
+  var sr = slide.getBoundingClientRect();
+  var sc = sr.width/1280; if(sc===0) return;
+  var pos = {};
+  $$("[data-nav]", slide).forEach(function(el){
+    var nKey = el.getAttribute("data-nav");
+    if(nKey && nKey !== "Beranda"){
+      var r = el.getBoundingClientRect();
+      pos[nKey] = (r.left + r.width/2 - sr.left)/sc;
+    }
+  });
+  state.navPositions = pos;
+  updateOverlayPositions();
+}
+function updateOverlayPositions(){
+  if(window.innerWidth <= 768) return;
+  var slide = $("[data-slide]"); if(!slide) return;
+  $$(".overlay-menu", slide).forEach(function(ov){
+    var key = ov.getAttribute("data-menu");
+    var x = (state.navPositions[key]!=null) ? state.navPositions[key] : (NAV_X[key] || 910);
+    var path = ov.querySelector("path"); if(path) path.setAttribute("d", "M "+x+" 78 L "+x+" 130 L 70 130");
+    var dot = ov.querySelector(".ov-dot-start"); if(dot) dot.setAttribute("cx", x);
+  });
+}
+
+function getOverlay(slide, item){
+  var list = $$(".overlay-menu", slide);
+  for(var i=0;i<list.length;i++){ if(list[i].getAttribute("data-menu")===item) return list[i]; }
+  return null;
+}
+var NAV_AFTER_CLOSE_MS = 600;
+var navHighlightTimer = null;
+function scheduleNavHighlight(){ clearTimeout(navHighlightTimer); navHighlightTimer = setTimeout(updateNavHighlight, NAV_AFTER_CLOSE_MS); }
+function cancelNavHighlight(){ clearTimeout(navHighlightTimer); navHighlightTimer = null; }
+function openMenu(item){
+  var slide = $("[data-slide]"); if(!slide) return;
+  if(state.activeMenu === item){ closeMenu(); return; }
+  if(state.activeMenu){ var old = getOverlay(slide, state.activeMenu); if(old) old.classList.remove("open","selecting-target"); }
+  measureNavPositions();
+  state.activeMenu = item; state.lastActiveMenu = item;
+  var ov = getOverlay(slide, item); if(ov){ ov.classList.remove("selecting-target"); ov.classList.add("open"); }
+  slide.classList.add("menu-open");
+  document.body.classList.add("menu-locked");
+  cancelNavHighlight(); updateNavHighlight();
+}
+function closeMenu(){
+  if(!state.activeMenu) return;
+  var slide = $("[data-slide]");
+  if(slide){
+    var ov = getOverlay(slide, state.activeMenu); if(ov) ov.classList.remove("open","selecting-target");
+    slide.classList.remove("menu-open");
+  }
+  document.body.classList.remove("menu-locked");
+  state.activeMenu = null;
+  scheduleNavHighlight();
+}
+
+function selectMediaInformasiSubmenu(){
+  if(state.isTransitioningSubmenu) return;
+  state.isTransitioningSubmenu = true;
+
+  var slide = $("[data-slide]");
+  var ov = slide ? getOverlay(slide, "Publikasi") : null;
+  var line = ov ? ov.querySelector(".ov-line") : null;
+  var dotStart = ov ? ov.querySelector(".ov-dot-start") : null;
+  var dotEnd = ov ? ov.querySelector(".ov-dot-end") : null;
+
+  if(ov){
+    ov.classList.add("selecting-target");
+  }
+  if(line && dotStart && dotEnd){
+    var xStart = (state.navPositions["Publikasi"] != null) ? state.navPositions["Publikasi"] : (NAV_X["Publikasi"] || 910);
+    line.setAttribute("d", "M " + xStart + " 78 L " + xStart + " 130 L 1210 130");
+    dotEnd.setAttribute("cx", "1210");
+    dotEnd.setAttribute("cy", "130");
+  }
+
+  setTimeout(function(){
+    if(ov){
+      ov.classList.remove("open","selecting-target");
+    }
+    if(slide){
+      slide.classList.remove("menu-open");
+    }
+    if(line && dotEnd){
+      var xReset = (state.navPositions["Publikasi"] != null) ? state.navPositions["Publikasi"] : (NAV_X["Publikasi"] || 910);
+      line.setAttribute("d", "M " + xReset + " 78 L " + xReset + " 130 L 70 130");
+      dotEnd.setAttribute("cx", "70");
+      dotEnd.setAttribute("cy", "130");
+    }
+    document.body.classList.remove("menu-locked");
+    state.activeMenu = null;
+    updateNavHighlight();
+
+    var targetSec = $("#halaman-media-informasi");
+    var container = $("#container");
+    if(targetSec){
+      if(window.innerWidth <= 768){
+        targetSec.scrollIntoView({behavior:"smooth", block:"start"});
+      } else if(container){
+        var sc = state.scale || 1;
+        container.scrollTo({top: targetSec.offsetTop * sc, behavior:"smooth"});
+      }
+    }
+    state.isTransitioningSubmenu = false;
+  }, 380);
+}
+
+function goBeranda(){
+  if(state.activeMenu) closeMenu();
+  if(window.innerWidth <= 768){
+    window.scrollTo({top:0, behavior:"smooth"});
+  } else {
+    var c = $("#container"); if(c) c.scrollTop = 0;
+  }
+}
+function updateNavHighlight(){
+  $$(".nav-link").forEach(function(l){
+    var item = l.getAttribute("data-nav");
+    var on = state.activeMenu ? (state.activeMenu===item) : (item==="Beranda");
+    l.classList.toggle("on", on);
+  });
+}
+
+function onClick(e){
+  if(e.target.closest("[data-open-media-info]")){
+    e.preventDefault();
+    selectMediaInformasiSubmenu();
+    return;
+  }
+  var navEl = e.target.closest("[data-nav]");
+  if(navEl){
+    e.preventDefault();
+    var item = navEl.getAttribute("data-nav");
+    if(item === "Beranda") goBeranda(); else openMenu(item);
+    return;
+  }
+  if(e.target.closest("[data-close]")){ e.preventDefault(); closeMenu(); return; }
+  var a = e.target.closest('a[href="#"]');
+  if(a) e.preventDefault();
+}
+function onKeydown(e){ if(e.key === "Escape") closeMenu(); }
+function onResize(){
+  if(window.innerWidth <= 768 || state.layoutFrame) return;
+  state.layoutFrame = requestAnimationFrame(function(){
+    state.layoutFrame = 0;
+    updateScale(); applyZoom(); measureContentHeight(); measureNavPositions();
+  });
+}
+
+function init(){
+  renderOverlays();
+  if(window.innerWidth > 768){
+    updateScale(); applyZoom();
+    requestAnimationFrame(function(){ measureContentHeight(); measureNavPositions(); });
+  }
+  updateNavHighlight();
+  document.addEventListener("click", onClick);
+  document.addEventListener("keydown", onKeydown);
+  window.addEventListener("resize", onResize);
+  window.addEventListener("orientationchange", onResize);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+})();
+</script>
+<script src="proteksi-gambar.js" defer></script>
+</body>
+</html>
