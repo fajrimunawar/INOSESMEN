@@ -106,7 +106,8 @@ body.menu-locked #container{overflow:hidden}
 .overlay-menu.open .ov-card{opacity:1;transform:translateY(0);transition-delay:var(--d,0s)}
 .ov-num{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:rgba(11,110,106,.1);padding:3px 9px;border-radius:6px;margin-bottom:8px;letter-spacing:.5px}
 .ov-title{font-size:15.5px;font-weight:700;color:var(--teal-deep);min-height:40px;line-height:1.35}
-.ov-status{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:12px;font-weight:700;margin-top:10px;letter-spacing:.3px}
+.ov-status{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:12px;font-weight:700;margin-top:10px;letter-spacing:.3px;text-decoration:none}
+.ov-status:hover{background:var(--teal-deep)}
 .ov-x{position:absolute;left:1154px;top:146px;width:38px;height:38px;border-radius:50%;background:var(--teal-deep);color:#fff;border:none;font-family:var(--font);font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:18;opacity:0;transform:scale(0) rotate(-90deg);box-shadow:0 4px 12px rgba(11,59,58,.25);transition:opacity .25s,transform .25s,background .2s}
 .overlay-menu.open .ov-x{opacity:1;transform:scale(1) rotate(0);transition-delay:.55s}
 .overlay-menu.open .ov-x:hover{background:#d32f2f;transform:scale(1.1) rotate(0);transition-delay:0s}
@@ -959,10 +960,46 @@ var FLOW_STAGES = [
 ];
 
 var SUB_MENUS = {
-  Publikasi:{ description:"Pusat seluruh konten yang diterbitkan.", items:["Media Informasi & Penjelasan","Hasil Riset dan Penelitian","Kajian dan Analisis","Laporan & Catatan Perkembangan","Data dan Referensi","Gagasan & Konsep Pengembangan"] },
-  Informasi:{ description:"Pengelompokan informasi berdasarkan bidang.", items:["Media Digital","Pembangunan","Personal","Bidang lainnya"] },
-  Galeri:{ description:"Arsip visual dan dokumentasi.", items:["Dokumentasi riset","Dokumentasi media digital","Dokumentasi pembangunan","Dokumentasi personal","Visual dan infografis"] },
-  "Mengenal INFOTRINK":{ description:"Menjelaskan konsep dan keberadaan INFOTRINK sebagai sebuah wadah, bukan profil perusahaan atau lembaga.", items:["Pengenalan INFOTRINK","Latar Belakang","Tujuan dan Fungsi","Ruang Lingkup","Prinsip Pengelolaan"] }
+  Publikasi:{
+    description:"Pusat seluruh konten yang diterbitkan.",
+    items:[
+      {title:"Media Informasi & Penjelasan", href:"media-informasi-penjelasan.html"},
+      {title:"Hasil Riset dan Penelitian", href:"hasil-riset-dan-penelitian.html"},
+      {title:"Kajian dan Analisis", href:"kajian-dan-analisis.html"},
+      {title:"Laporan & Catatan Perkembangan", href:"laporan-dan-catatan-perkembangan.html"},
+      {title:"Data dan Referensi", href:"data-dan-referensi.html"},
+      {title:"Gagasan & Konsep Pengembangan", href:"gagasan-dan-konsep-pengembangan.html"}
+    ]
+  },
+  Informasi:{
+    description:"Pengelompokan informasi berdasarkan bidang.",
+    items:[
+      {title:"Media Digital", href:"media-digital.html"},
+      {title:"Pembangunan", href:"pembangunan.html"},
+      {title:"Personal", href:"personal.html"},
+      {title:"Bidang lainnya", href:"bidang-lainnya.html"}
+    ]
+  },
+  Galeri:{
+    description:"Arsip visual dan dokumentasi.",
+    items:[
+      {title:"Dokumentasi riset", href:"dokumentasi-riset.html"},
+      {title:"Dokumentasi media digital", href:"dokumentasi-media-digital.html"},
+      {title:"Dokumentasi pembangunan", href:"dokumentasi-pembangunan.html"},
+      {title:"Dokumentasi personal", href:"dokumentasi-personal.html"},
+      {title:"Visual dan infografis", href:"visual-dan-infografis.html"}
+    ]
+  },
+  "Mengenal INFOTRINK":{
+    description:"Menjelaskan konsep dan keberadaan INFOTRINK sebagai sebuah wadah, bukan profil perusahaan atau lembaga.",
+    items:[
+      {title:"Pengenalan INFOTRINK", href:"pengenalan-infotrink.html"},
+      {title:"Latar Belakang", href:"latar-belakang.html"},
+      {title:"Tujuan dan Fungsi", href:"tujuan-dan-fungsi.html"},
+      {title:"Ruang Lingkup", href:"ruang-lingkup.html"},
+      {title:"Prinsip Pengelolaan", href:"prinsip-pengelolaan.html"}
+    ]
+  }
 };
 var NAV_X = { Publikasi:910, Informasi:1000, Galeri:1085, "Mengenal INFOTRINK":1190 };
 
@@ -977,12 +1014,14 @@ function renderOverlays(){
     var path = "M "+x+" 78 L "+x+" 130 L 70 130";
     var cards = "";
     for(var i=0;i<data.items.length;i++){
-      var itemTitle = data.items[i];
+      var itemObj = data.items[i];
+      var itemTitle = typeof itemObj === "string" ? itemObj : itemObj.title;
+      var itemHref = typeof itemObj === "string" ? "#" : itemObj.href;
       var delay = (0.55 + i*0.06).toFixed(2);
       cards += '<div class="ov-card" style="--d:'+delay+'s">'
         + '<span class="ov-num">'+String(i+1).padStart(2,"0")+'</span>'
         + '<div class="ov-title">'+brand(itemTitle)+'</div>'
-        + '<span class="ov-status">Buka Halaman</span>'
+        + '<a class="ov-status" href="'+esc(itemHref)+'">Buka Halaman</a>'
         + '</div>';
     }
     html += '<div class="overlay-menu" data-menu="'+esc(menu)+'">'
