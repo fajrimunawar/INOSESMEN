@@ -31,7 +31,11 @@ html,body{margin:0;padding:0}
 body{font-family:var(--font);background:var(--cyan);color:var(--teal-deep);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
 #container{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;background:var(--bg-grad)}
 body.menu-locked #container{overflow:hidden}
-#wrapper{width:100%;position:relative;overflow:hidden}
+/* Latar #wrapper disamakan dengan warna dasar footer (#0B3B3A): seluruh section berlatar
+   opak sehingga warna ini tak pernah terlihat, KECUALI pada sisa sub-piksel di bawah bar
+   hak cipta - sehingga garis tipis pucat di bawah halaman hilang TOTAL, dalam mode normal
+   maupun mode terjemahan browser, pada tinggi zoom/DPI berapapun */
+#wrapper{width:100%;position:relative;overflow:hidden;background:#0B3B3A}
 #content{position:absolute;top:0;left:0;width:1280px;transform-origin:top left}
 
 @keyframes marqueeHero{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -39,8 +43,8 @@ body.menu-locked #container{overflow:hidden}
 
 /* ============ HERO SLIDE ============ */
 .slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg-grad)}
-.hero-dim{transition:opacity .3s ease}
-.slide.menu-open .hero-dim{opacity:.22;pointer-events:none}
+.hero-dim{transition:opacity .35s ease}
+.slide.menu-open .hero-dim{opacity:.18;pointer-events:none}
 
 .site-header{position:absolute;top:32px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between;z-index:10}
 .logo-pill{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.12);border:1px solid rgba(255,255,255,.6);text-decoration:none;cursor:pointer}
@@ -80,36 +84,259 @@ body.menu-locked #container{overflow:hidden}
 .photo-bl{top:279px;left:0}
 .photo-br{top:299px;left:294px}
 
-/* ============ DAFTAR ISI OVERLAY ============ */
-.overlay-menu{position:absolute;inset:0;visibility:hidden;pointer-events:none;transition:visibility 0s linear .7s}
-.overlay-menu.open{visibility:visible;transition-delay:0s}
-.overlay-menu.open .ov-box,.overlay-menu.open .ov-x{pointer-events:auto}
-.ov-svg{position:absolute;inset:0;pointer-events:none;z-index:20}
-.ov-dot-start,.ov-dot-end{fill:var(--teal);opacity:0;transform:scale(0);transform-origin:center;transform-box:fill-box;transition:opacity .25s ease,transform .25s ease}
-.ov-dot-end{transition-delay:.1s}
-.ov-dot-start{transition-delay:.4s}
-.overlay-menu.open .ov-dot-start{opacity:1;transform:scale(1);transition-delay:.05s}
-.overlay-menu.open .ov-dot-end{opacity:1;transform:scale(1);transition-delay:.4s}
-.ov-line{stroke:var(--teal);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s ease;transition-delay:.15s}
-.overlay-menu.open .ov-line{stroke-dashoffset:0;transition-delay:.1s}
-.ov-box{position:absolute;left:70px;top:130px;width:1140px;height:560px;background:rgba(255,255,255,.98);border-radius:0 0 20px 20px;box-shadow:0 12px 40px rgba(11,59,58,0.22);z-index:15;padding:28px 36px;overflow-y:auto;opacity:0;transform:scaleY(0);transform-origin:center top;transition:opacity .4s ease,transform .4s ease;transition-delay:.05s}
-.overlay-menu.open .ov-box{opacity:1;transform:scaleY(1);transition-delay:.25s}
-.ov-head{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
-.overlay-menu.open .ov-head{opacity:1;transform:translateY(0);transition-delay:.45s}
-.ov-h2{font-size:30px;font-weight:800;color:var(--teal-deep);margin:0;letter-spacing:-.3px}
-.ov-desc{font-size:15px;color:var(--teal-soft);margin:4px 0 0;font-weight:500}
-.ov-divider{height:2px;background:linear-gradient(90deg,var(--teal),rgba(11,110,106,.1));margin:14px 0 18px;opacity:0;transform:scaleX(0);transform-origin:left center;transition:opacity .25s ease,transform .35s ease}
-.overlay-menu.open .ov-divider{opacity:1;transform:scaleX(1);transition-delay:.5s}
-.ov-cards{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px}
-.ov-card{padding:16px 18px;background:linear-gradient(135deg,#F0FAF8,#DCF3EC);border-radius:14px;border:1px solid rgba(11,110,106,.15);opacity:0;transform:translateY(20px);transition:all .3s ease;box-shadow:0 4px 14px rgba(11,59,58,.05)}
-.ov-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(11,59,58,.12);border-color:var(--teal)}
-.overlay-menu.open .ov-card{opacity:1;transform:translateY(0);transition-delay:var(--d,0s)}
-.ov-num{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:rgba(11,110,106,.1);padding:3px 9px;border-radius:6px;margin-bottom:8px;letter-spacing:.5px}
-.ov-title{font-size:15.5px;font-weight:700;color:var(--teal-deep);min-height:40px;line-height:1.35}
-.ov-status{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:12px;font-weight:700;margin-top:10px;letter-spacing:.3px}
-.ov-x{position:absolute;left:1154px;top:146px;width:38px;height:38px;border-radius:50%;background:var(--teal-deep);color:#fff;border:none;font-family:var(--font);font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:18;opacity:0;transform:scale(0) rotate(-90deg);box-shadow:0 4px 12px rgba(11,59,58,.25);transition:opacity .25s,transform .25s,background .2s}
-.overlay-menu.open .ov-x{opacity:1;transform:scale(1) rotate(0);transition-delay:.55s}
-.overlay-menu.open .ov-x:hover{background:#d32f2f;transform:scale(1.1) rotate(0);transition-delay:0s}
+/* ============ DAFTAR ISI OVERLAY (DESKTOP & LAPTOP - TANPA SCROLL & ANIMASI BERURUTAN) ============ */
+/* Papan: margin kiri/kanan 60px - dilebarkan hingga 1160px, tetap tidak menempel tepi;
+   ujung garis konektor dihias ornamen pojok kiri atas yang berkelas & bervariasi per menu */
+.overlay-menu{
+  position:absolute;
+  inset:0;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:25;
+  /* Delay visibility saat ditutup menunggu seluruh rangkaian animasi tutup selesai (~1.5s) */
+  transition:visibility 0s linear 1.60s;
+}
+.overlay-menu.open{
+  visibility:visible;
+  transition-delay:0s;
+}
+.overlay-menu.open .ov-box,
+.overlay-menu.open .ov-x{
+  pointer-events:auto;
+}
+
+.ov-svg{position:absolute;inset:0;pointer-events:none;z-index:22}
+
+/* --- URUTAN ANIMASI TUTUP (Default / Saat .open dihapus) ---
+   1. Tombol X menghilang (0.00s)
+   2. Kartu daftar isi menutup mundur dari terakhir ke pertama (0.00s - 0.35s)
+   3. Garis pembatas (0.30s) lalu Judul Header (0.42s)
+   4. Papan daftar isi MELIPAT KE ATAS mulus ke tepi atasnya (0.62s - 0.98s)
+   5. Ornamen ujung garis memudar (1.00s) -> Garis konektor menarik diri (1.12s) -> Titik awal hilang (1.38s)
+*/
+.ov-dot-start{
+  fill:var(--teal);
+  opacity:0;
+  transform:scale(0);
+  transform-origin:center;
+  transform-box:fill-box;
+  transition:opacity .18s ease 1.38s, transform .18s ease 1.38s;
+}
+/* Ornamen ujung garis di pojok kiri atas papan:
+   bead diamond + cincin + halo lembut + segmen aksen emas (warna bervariasi per menu lewat --acc / --acc2) */
+.ov-bead{
+  fill:var(--acc,#D9B45B);
+  stroke:var(--teal-deep);
+  stroke-width:1.5;
+  opacity:0;
+  transform:scale(0);
+  transform-origin:center;
+  transform-box:fill-box;
+  transition:opacity .16s ease 1.00s, transform .16s ease 1.00s;
+}
+.ov-ring{
+  fill:none;
+  stroke:var(--acc2,#0B6E6A);
+  stroke-width:2;
+  opacity:0;
+  transform:scale(.4);
+  transform-origin:center;
+  transform-box:fill-box;
+  transition:opacity .16s ease 1.00s, transform .16s ease 1.00s;
+}
+.ov-halo{
+  fill:var(--acc,#D9B45B);
+  opacity:0;
+  transform:scale(.4);
+  transform-origin:center;
+  transform-box:fill-box;
+  transition:opacity .16s ease 1.00s, transform .16s ease 1.00s;
+}
+.ov-accent{
+  stroke:var(--acc,#D9B45B);
+  stroke-width:3;
+  fill:none;
+  stroke-linecap:round;
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  transition:stroke-dashoffset .18s cubic-bezier(.4,0,.2,1) 1.00s;
+}
+.ov-line{
+  stroke:var(--teal);
+  stroke-width:3;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  transition:stroke-dashoffset .30s cubic-bezier(.4,0,.2,1) 1.12s;
+}
+.ov-box{
+  position:absolute;
+  /* Papan dilebarkan: margin kiri-kanan 60px dari kanvas 1280px (lebar 1160px),
+     tetap tidak menempel dan tidak menabrak tepi */
+  left:60px;
+  top:124px;
+  width:1160px;
+  height:auto;
+  max-height:564px;
+  overflow:hidden;
+  background:rgba(255,255,255,.98);
+  /* Garis tipis di tepi atas kanan papan dihilangkan (hanya bingkai sisi & bawah yang sangat halus) */
+  border:1px solid rgba(11,110,106,.18);
+  border-top:none;
+  border-radius:0 0 22px 22px;
+  box-shadow:0 18px 48px rgba(11,59,58,0.22);
+  z-index:15;
+  padding:26px 34px 30px;
+  opacity:0;
+  /* Saat tutup: papan melipat ke atas, mengecil ke tepi atasnya secara mulus (tidak hilang tiba-tiba) */
+  transform:scaleY(0.02) translateY(-4px);
+  transform-origin:center top;
+  transition:transform .36s cubic-bezier(.55,.06,.68,.19) .62s, opacity .16s ease .82s;
+}
+.ov-head{
+  padding-right:56px;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .18s ease .42s, transform .18s ease .42s;
+}
+.ov-h2{font-size:26px;font-weight:800;color:var(--teal-deep);margin:0;letter-spacing:-.3px;line-height:1.25}
+.ov-desc{font-size:14.5px;color:var(--teal-soft);margin:5px 0 0;font-weight:500;line-height:1.45}
+.ov-divider{
+  height:2px;
+  background:linear-gradient(90deg,var(--teal),rgba(11,110,106,.12));
+  margin:14px 0 18px;
+  opacity:0;
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:opacity .16s ease .30s, transform .18s ease .30s;
+}
+.ov-cards{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:14px;
+}
+.ov-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:15px 18px;
+  background:linear-gradient(145deg,#F3FBF9 0%,#E0F4EE 100%);
+  border-radius:14px;
+  border:1px solid rgba(11,110,106,.16);
+  box-shadow:0 4px 14px rgba(11,59,58,.05);
+  opacity:0;
+  transform:translateY(16px) scale(.97);
+  /* Saat tutup: urutan mundur menggunakan variabel --dc */
+  transition:opacity .18s ease var(--dc, 0s), transform .2s ease var(--dc, 0s), border-color .2s ease, box-shadow .2s ease;
+}
+.ov-card:hover{
+  transform:translateY(-3px) scale(1);
+  box-shadow:0 10px 24px rgba(11,59,58,.13);
+  border-color:var(--teal);
+  transition-delay:0s !important;
+}
+.ov-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ov-num{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal);background:rgba(11,110,106,.11);padding:3px 9px;border-radius:6px;letter-spacing:.6px}
+.ov-title{font-size:15px;font-weight:700;color:var(--teal-deep);min-height:38px;line-height:1.35;margin-bottom:10px}
+.ov-status{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.3px;width:fit-content;transition:background .2s ease}
+.ov-card:hover .ov-status{background:var(--teal-deep)}
+
+.ov-x{
+  position:absolute;
+  /* Mengikuti papan (kiri 60 + lebar 1160): 20px dari tepi kanan & atas papan */
+  left:1162px;
+  top:144px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--teal-deep);
+  color:#fff;
+  border:none;
+  font-family:var(--font);
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:20;
+  opacity:0;
+  transform:scale(0) rotate(-90deg);
+  box-shadow:0 4px 12px rgba(11,59,58,.25);
+  transition:opacity .16s ease 0s, transform .18s ease 0s, background .2s ease;
+}
+
+/* --- URUTAN ANIMASI BUKA (Saat class .open aktif) ---
+   1. Titik awal muncul di menu (0.05s)
+   2. Garis konektor mengalir dari menu ke pojok kiri atas papan (0.27s)
+   3. Ornamen ujung garis muncul di pojok kiri atas: bead diamond (0.63s) -> halo (0.69s) -> cincin (0.71s) -> segmen aksen emas (0.78s)
+   4. Papan daftar isi terbuka mengurai turun dari tepi atasnya (1.00s)
+   5. Judul & deskripsi muncul (1.36s)
+   6. Garis pembatas memanjang dari kiri ke kanan (1.58s)
+   7. Kartu daftar isi muncul berurutan satu per satu (--do: 1.88s + i*0.05s)
+   8. Tombol tutup X berputar masuk terakhir (--xd, setelah kartu terakhir selesai)
+*/
+.overlay-menu.open .ov-dot-start{
+  opacity:1;
+  transform:scale(1);
+  transition:opacity .18s ease .05s, transform .18s cubic-bezier(.34,1.56,.64,1) .05s;
+}
+.overlay-menu.open .ov-line{
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset .34s cubic-bezier(.4,0,.2,1) .27s;
+}
+.overlay-menu.open .ov-bead{
+  opacity:1;
+  transform:scale(1);
+  transition:opacity .18s ease .63s, transform .22s cubic-bezier(.34,1.56,.64,1) .63s;
+}
+.overlay-menu.open .ov-halo{
+  opacity:.16;
+  transform:scale(1);
+  transition:opacity .24s ease .69s, transform .24s cubic-bezier(.34,1.56,.64,1) .69s;
+}
+.overlay-menu.open .ov-ring{
+  opacity:1;
+  transform:scale(1);
+  transition:opacity .22s ease .71s, transform .22s cubic-bezier(.34,1.56,.64,1) .71s;
+}
+.overlay-menu.open .ov-accent{
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset .22s cubic-bezier(.4,0,.2,1) .78s;
+}
+.overlay-menu.open .ov-box{
+  opacity:1;
+  /* Saat buka: papan terbuka mengurai turun dari tepi atasnya (simetris dengan tutup) */
+  transform:scaleY(1) translateY(0);
+  transition:opacity .28s ease 1.00s, transform .36s cubic-bezier(.22,1,.36,1) 1.00s;
+}
+.overlay-menu.open .ov-head{
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity .24s ease 1.36s, transform .24s ease 1.36s;
+}
+.overlay-menu.open .ov-divider{
+  opacity:1;
+  transform:scaleX(1);
+  transition:opacity .22s ease 1.58s, transform .26s cubic-bezier(.22,1,.36,1) 1.58s;
+}
+.overlay-menu.open .ov-card{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition:opacity .24s ease var(--do, 1.88s), transform .26s cubic-bezier(.22,1,.36,1) var(--do, 1.88s), border-color .2s ease, box-shadow .2s ease;
+}
+.overlay-menu.open .ov-x{
+  opacity:1;
+  transform:scale(1) rotate(0deg);
+  transition:opacity .22s ease var(--xd, 2.3s), transform .26s cubic-bezier(.34,1.56,.64,1) var(--xd, 2.3s), background .2s ease;
+}
+.overlay-menu.open .ov-x:hover{
+  background:#d32f2f;
+  transform:scale(1.1) rotate(0deg);
+  transition-delay:0s !important;
+}
 
 /* ============ SECTION BERSAMA ============ */
 .sections{position:relative;width:1280px}
@@ -268,6 +495,28 @@ body.menu-locked #container{overflow:hidden}
 .showcase-dot:hover{background:rgba(11,110,106,.15);transform:scale(1.08)}
 .showcase-dot.active{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep);box-shadow:0 6px 16px rgba(11,59,58,.2)}
 
+/* --- PENATAAN KOTAK SOROTAN BAGIAN 1-5 KHUSUS DESKTOP/LAPTOP (HP & TABLET TIDAK DIUBAH) ---
+   Kartu keterangan menimpa tepi bawah bingkai gaya takarir foto, judul tidak menempel tepi,
+   gambar yang belum termuat tetap tampak rapi, dan aksen warna bervariasi tiap bagian */
+@media (min-width: 769px){
+  .showcase-img-frame{background:linear-gradient(150deg,#F2FCFA 0%,#E2F6F0 52%,#D3EFE7 100%)}
+  .showcase-img-frame img{color:transparent}
+  .showcase-content-box{background:rgba(255,255,255,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(11,110,106,.16);border-left:5px solid var(--teal);border-radius:16px;padding:15px 20px 17px;box-shadow:0 12px 28px rgba(11,59,58,.14);margin-top:-56px}
+  .showcase-item-title{font-size:19px;line-height:1.3;overflow-wrap:break-word}
+  .showcase-visual-col::before{top:20px;height:calc(100% - 20px)}
+  /* Aksen & nuansa panel bervariasi tiap bagian */
+  .showcase-slide[data-showcase-slide="1"] .showcase-content-box{border-left-color:#D9B45B}
+  .showcase-slide[data-showcase-slide="1"] .showcase-visual-col::before{background:linear-gradient(135deg,#0B6E6A,#5B7A78)}
+  .showcase-slide[data-showcase-slide="2"] .showcase-content-box{border-left-color:#0B6E6A}
+  .showcase-slide[data-showcase-slide="2"] .showcase-visual-col::before{background:linear-gradient(135deg,#0B3B3A,#12635F)}
+  .showcase-slide[data-showcase-slide="3"] .showcase-content-box{border-left-color:#0B3B3A}
+  .showcase-slide[data-showcase-slide="3"] .showcase-visual-col::before{background:linear-gradient(135deg,#0E4F4C,#2E8B7B)}
+  .showcase-slide[data-showcase-slide="4"] .showcase-content-box{border-left-color:#D9B45B}
+  .showcase-slide[data-showcase-slide="4"] .showcase-visual-col::before{background:linear-gradient(135deg,#093332,#0B6E6A)}
+  .showcase-slide[data-showcase-slide="5"] .showcase-content-box{border-left-color:#0B6E6A}
+  .showcase-slide[data-showcase-slide="5"] .showcase-visual-col::before{background:linear-gradient(135deg,#105653,#5B7A78)}
+}
+
 /* ============ SECTION 3: KUTIPAN SEMANGAT ============ */
 .sec-quote{position:relative;overflow:hidden;background:linear-gradient(180deg,#A5F4EC,#C4FAF3 45%,#E2FEFA)}
 .sec-quote .rule{height:3px;background:linear-gradient(90deg,transparent,var(--teal) 18%,#D9B45B 50%,var(--teal) 82%,transparent)}
@@ -333,7 +582,8 @@ body.menu-locked #container{overflow:hidden}
 .footer-legal .sep{opacity:.4}
 
 /* =========================================================
-   MEDIA QUERY RESPONSIVE KHUSUS PERANGKAT HP (MAX 768px)
+   MEDIA QUERY RESPONSIVE KHUSUS PERANGKAT HP & TABLET (MAX 768px)
+   (TIDAK DIUBAH SAMA SEKALI)
    ========================================================= */
 @media (max-width: 768px) {
   body { overflow: auto !important; }
@@ -733,7 +983,7 @@ body.menu-locked #container{overflow:hidden}
               </div>
               <div class="showcase-visual-col">
                 <div class="showcase-img-frame">
-                  <img src="slide/hero_4_narasumber.jpg" alt="Dokumentasi Riset Pilihan" width="480" height="310" loading="lazy" decoding="async">
+                  <img src="slide/hero_4_narasumber.jpg" alt="Dokumentasi Riset Pilihan" width="480" height="310" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
                 </div>
                 <div class="showcase-content-box">
                   <h3 class="showcase-item-title">Arsip Riset &amp; Kajian Strategis</h3>
@@ -749,7 +999,7 @@ body.menu-locked #container{overflow:hidden}
               </div>
               <div class="showcase-visual-col">
                 <div class="showcase-img-frame">
-                  <img src="slide/hero_pembangunan.jpg" alt="Dokumentasi Pembangunan &amp; Perencanaan" width="480" height="310" loading="lazy" decoding="async">
+                  <img src="slide/hero_pembangunan.jpg" alt="Dokumentasi Pembangunan &amp; Perencanaan" width="480" height="310" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
                 </div>
                 <div class="showcase-content-box">
                   <h3 class="showcase-item-title">Catatan Pembangunan &amp; Perencanaan</h3>
@@ -765,7 +1015,7 @@ body.menu-locked #container{overflow:hidden}
               </div>
               <div class="showcase-visual-col">
                 <div class="showcase-img-frame">
-                  <img src="1000007538.png" alt="Dokumentasi Ruang Digital" width="480" height="310" loading="lazy" decoding="async">
+                  <img src="1000007538.png" alt="Dokumentasi Ruang Digital" width="480" height="310" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
                 </div>
                 <div class="showcase-content-box">
                   <h3 class="showcase-item-title">Dinamika Ruang Digital &amp; Kanal</h3>
@@ -781,7 +1031,7 @@ body.menu-locked #container{overflow:hidden}
               </div>
               <div class="showcase-visual-col">
                 <div class="showcase-img-frame">
-                  <img src="slide/hero_berbagi_sesama.jpg" alt="Dokumentasi Karya Visual" width="480" height="310" loading="lazy" decoding="async">
+                  <img src="slide/hero_berbagi_sesama.jpg" alt="Dokumentasi Karya Visual" width="480" height="310" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
                 </div>
                 <div class="showcase-content-box">
                   <h3 class="showcase-item-title">Koleksi Karya Visual &amp; Infografis</h3>
@@ -797,7 +1047,7 @@ body.menu-locked #container{overflow:hidden}
               </div>
               <div class="showcase-visual-col">
                 <div class="showcase-img-frame">
-                  <img src="1000007373.png" alt="Langkah Perluasan dan Visi" width="480" height="310" loading="lazy" decoding="async">
+                  <img src="1000007373.png" alt="Langkah Perluasan dan Visi" width="480" height="310" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
                 </div>
                 <div class="showcase-content-box">
                   <h3 class="showcase-item-title">Langkah Perluasan &amp; Visi Masa Depan</h3>
@@ -965,8 +1215,18 @@ var SUB_MENUS = {
   "Mengenal INFOTRINK":{ description:"Menjelaskan konsep dan keberadaan INFOTRINK sebagai sebuah wadah, bukan profil perusahaan atau lembaga.", items:["Pengenalan INFOTRINK","Latar Belakang","Tujuan dan Fungsi","Ruang Lingkup","Prinsip Pengelolaan"] }
 };
 var NAV_X = { Publikasi:910, Informasi:1000, Galeri:1085, "Mengenal INFOTRINK":1190 };
+/* Posisi papan daftar isi versi desktop (harus sama dengan .ov-box pada CSS) */
+var OV_LEFT = 60;
+var OV_TOP = 124;
+/* Ornamen ujung garis bervariasi per menu: [warna bead & aksen, warna cincin] */
+var OV_ACCENTS = {
+  "Publikasi":["#D9B45B","#0B6E6A"],
+  "Informasi":["#0B6E6A","#D9B45B"],
+  "Galeri":["#0B3B3A","#D9B45B"],
+  "Mengenal INFOTRINK":["#D9B45B","#0B3B3A"]
+};
 
-var state = { activeMenu:null, lastActiveMenu:null, scale:0, navPositions:{} };
+var state = { activeMenu:null, lastActiveMenu:null, scale:0, navPositions:{}, autoRO:null, measureRaf:0 };
 
 function renderOverlays(){
   var host = $("[data-overlays]"); if(!host) return;
@@ -974,22 +1234,34 @@ function renderOverlays(){
   for(var menu in SUB_MENUS){
     var data = SUB_MENUS[menu];
     var x = NAV_X[menu] || 910;
-    var path = "M "+x+" 78 L "+x+" 130 L 70 130";
+    var path = "M "+x+" 78 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP;
     var cards = "";
-    for(var i=0;i<data.items.length;i++){
+    var total = data.items.length;
+    for(var i=0;i<total;i++){
       var itemTitle = data.items[i];
-      var delay = (0.55 + i*0.06).toFixed(2);
-      cards += '<div class="ov-card" style="--d:'+delay+'s">'
-        + '<span class="ov-num">'+String(i+1).padStart(2,"0")+'</span>'
+      /* Delay buka berurutan dari kartu 1 ke terakhir (dimulai setelah papan & pembatas selesai) */
+      var openDelay = (1.88 + i*0.05).toFixed(2);
+      /* Delay tutup berurutan mundur dari kartu terakhir ke kartu 1 */
+      var closeDelay = ((total - 1 - i)*0.03).toFixed(2);
+      cards += '<div class="ov-card" style="--do:'+openDelay+'s;--dc:'+closeDelay+'s">'
+        + '<div>'
+        + '<div class="ov-card-top"><span class="ov-num">'+String(i+1).padStart(2,"0")+'</span></div>'
         + '<div class="ov-title">'+brand(itemTitle)+'</div>'
-        + '<span class="ov-status">Buka Halaman</span>'
+        + '</div>'
+        + '<span class="ov-status">Buka Halaman →</span>'
         + '</div>';
     }
-    html += '<div class="overlay-menu" data-menu="'+esc(menu)+'">'
+    /* Tombol X baru muncul setelah kartu terakhir selesai: 1.88 + (n-1)*0.05 + 0.28 */
+    var xd = (1.88 + (total-1)*0.05 + 0.28).toFixed(2);
+    var acc = OV_ACCENTS[menu] || ["#D9B45B","#0B6E6A"];
+    html += '<div class="overlay-menu" data-menu="'+esc(menu)+'" style="--xd:'+xd+'s;--acc:'+acc[0]+';--acc2:'+acc[1]+'">'
       + '<svg class="ov-svg" width="1280" height="720" aria-hidden="true">'
       + '<circle class="ov-dot-start" cx="'+x+'" cy="78" r="5"></circle>'
       + '<path class="ov-line" d="'+path+'" pathLength="1"></path>'
-      + '<circle class="ov-dot-end" cx="70" cy="130" r="5"></circle>'
+      + '<path class="ov-accent" d="M '+OV_LEFT+' '+OV_TOP+' L '+(OV_LEFT+44)+' '+OV_TOP+'" pathLength="1"></path>'
+      + '<circle class="ov-halo" cx="'+OV_LEFT+'" cy="'+OV_TOP+'" r="16"></circle>'
+      + '<circle class="ov-ring" cx="'+OV_LEFT+'" cy="'+OV_TOP+'" r="9"></circle>'
+      + '<path class="ov-bead" d="M '+OV_LEFT+' '+(OV_TOP-6.5)+' L '+(OV_LEFT+6.5)+' '+OV_TOP+' L '+OV_LEFT+' '+(OV_TOP+6.5)+' L '+(OV_LEFT-6.5)+' '+OV_TOP+' Z"></path>'
       + '</svg>'
       + '<div class="ov-box">'
       + '<div class="ov-head"><h2 class="ov-h2">'+brand(menu)+'</h2><p class="ov-desc">'+esc(data.description)+'</p></div>'
@@ -1028,8 +1300,28 @@ function applyZoom(){
 function measureContentHeight(){
   if(window.innerWidth <= 768) return;
   var c = $("#content"); if(!c) return;
-  var h = c.scrollHeight * state.scale;
+  /* Math.ceil mencegah celah sub-piksel di bawah halaman */
+  var h = Math.ceil(c.scrollHeight * state.scale);
   if(h>0){ var w=$("#wrapper"); if(w) w.style.height = h+"px"; }
+}
+/* Tinggi halaman selalu menyesuaikan isi secara otomatis - termasuk saat browser
+   menerjemahkan teks (mis. mode terjemahan Mandarin), font selesai dimuat, gambar
+   termuat, atau konten dinamis berganti (slide sorotan). Tanpa layar loading:
+   penyesuaian berjalan langsung dan senyap, sehingga tidak pernah ada ruang kosong
+   di bawah kalimat hak cipta maupun konten yang terpotong. */
+function setupAutoMeasure(){
+  if(window.innerWidth <= 768 || !window.ResizeObserver || state.autoRO) return;
+  var contentEl = $("#content"); if(!contentEl) return;
+  state.autoRO = new ResizeObserver(function(){
+    if(window.innerWidth <= 768) return;
+    if(state.measureRaf) cancelAnimationFrame(state.measureRaf);
+    state.measureRaf = requestAnimationFrame(function(){
+      state.measureRaf = 0;
+      measureContentHeight();
+      measureNavPositions();
+    });
+  });
+  state.autoRO.observe(contentEl);
 }
 function measureNavPositions(){
   if(window.innerWidth <= 768) return;
@@ -1053,7 +1345,7 @@ function updateOverlayPositions(){
   $$(".overlay-menu", slide).forEach(function(ov){
     var key = ov.getAttribute("data-menu");
     var x = (state.navPositions[key]!=null) ? state.navPositions[key] : (NAV_X[key] || 910);
-    var path = ov.querySelector("path"); if(path) path.setAttribute("d", "M "+x+" 78 L "+x+" 130 L 70 130");
+    var path = ov.querySelector("path"); if(path) path.setAttribute("d", "M "+x+" 78 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP);
     var dot = ov.querySelector(".ov-dot-start"); if(dot) dot.setAttribute("cx", x);
   });
 }
@@ -1063,7 +1355,8 @@ function getOverlay(slide, item){
   for(var i=0;i<list.length;i++){ if(list[i].getAttribute("data-menu")===item) return list[i]; }
   return null;
 }
-var NAV_AFTER_CLOSE_MS = 600;
+/* Penanda nav kembali diaktifkan setelah seluruh animasi tutup selesai (~1.6s) */
+var NAV_AFTER_CLOSE_MS = 1600;
 var navHighlightTimer = null;
 function scheduleNavHighlight(){ clearTimeout(navHighlightTimer); navHighlightTimer = setTimeout(updateNavHighlight, NAV_AFTER_CLOSE_MS); }
 function cancelNavHighlight(){ clearTimeout(navHighlightTimer); navHighlightTimer = null; }
@@ -1213,6 +1506,7 @@ function init(){
   if(window.innerWidth > 768){
     updateScale(); applyZoom();
     requestAnimationFrame(function(){ measureContentHeight(); measureNavPositions(); });
+    setupAutoMeasure();
   }
   updateNavHighlight();
   document.addEventListener("click", onClick);
