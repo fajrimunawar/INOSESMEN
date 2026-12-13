@@ -231,8 +231,10 @@ body.menu-locked #container{overflow:hidden}
   /* Saat tutup: urutan mundur menggunakan variabel --dc */
   transition:opacity .18s ease var(--dc, 0s), transform .2s ease var(--dc, 0s), border-color .2s ease, box-shadow .2s ease;
 }
-a.ov-card{color:inherit;text-decoration:none;cursor:pointer}
-a.ov-card:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.ov-card{cursor:default}
+/* Hanya kalimat "Buka Halaman" yang menjadi tautan ke halaman HTML-nya */
+a.ov-status{color:#fff;text-decoration:none;cursor:pointer}
+a.ov-status:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 .ov-card:hover{
   transform:translateY(-3px) scale(1);
   box-shadow:0 10px 24px rgba(11,59,58,.13);
@@ -1245,14 +1247,14 @@ function renderOverlays(){
       var openDelay = (1.88 + i*0.05).toFixed(2);
       /* Delay tutup berurutan mundur dari kartu terakhir ke kartu 1 */
       var closeDelay = ((total - 1 - i)*0.03).toFixed(2);
-      /* Setiap kartu sub-menu menjadi tautan yang masuk ke halaman HTML-nya sendiri */
-      cards += '<a class="ov-card" href="halaman/'+slug(menu)+'/'+slug(itemTitle)+'.html" style="--do:'+openDelay+'s;--dc:'+closeDelay+'s" title="Buka halaman '+esc(itemTitle)+'" aria-label="Masuk ke halaman '+esc(itemTitle)+'">'
+      /* Kotak kartu tidak mengantar ke halaman; hanya kalimat "Buka Halaman" yang masuk ke halaman HTML-nya */
+      cards += '<div class="ov-card" style="--do:'+openDelay+'s;--dc:'+closeDelay+'s">'
         + '<div>'
         + '<div class="ov-card-top"><span class="ov-num">'+String(i+1).padStart(2,"0")+'</span></div>'
         + '<div class="ov-title">'+brand(itemTitle)+'</div>'
         + '</div>'
-        + '<span class="ov-status">Buka Halaman →</span>'
-        + '</a>';
+        + '<a class="ov-status" href="halaman/'+slug(menu)+'/'+slug(itemTitle)+'.html" title="Buka halaman '+esc(itemTitle)+'" aria-label="Buka halaman '+esc(itemTitle)+'">Buka Halaman →</a>'
+        + '</div>';
     }
     /* Tombol X baru muncul setelah kartu terakhir selesai: 1.88 + (n-1)*0.05 + 0.28 */
     var xd = (1.88 + (total-1)*0.05 + 0.28).toFixed(2);
