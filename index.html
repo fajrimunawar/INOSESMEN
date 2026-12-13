@@ -231,6 +231,8 @@ body.menu-locked #container{overflow:hidden}
   /* Saat tutup: urutan mundur menggunakan variabel --dc */
   transition:opacity .18s ease var(--dc, 0s), transform .2s ease var(--dc, 0s), border-color .2s ease, box-shadow .2s ease;
 }
+a.ov-card{cursor:pointer}
+.ov-card:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 .ov-card:hover{
   transform:translateY(-3px) scale(1);
   box-shadow:0 10px 24px rgba(11,59,58,.13);
@@ -242,6 +244,89 @@ body.menu-locked #container{overflow:hidden}
 .ov-title{font-size:15px;font-weight:700;color:var(--teal-deep);min-height:38px;line-height:1.35;margin-bottom:10px}
 .ov-status{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.3px;width:fit-content;transition:background .2s ease}
 .ov-card:hover .ov-status{background:var(--teal-deep)}
+
+/* --- TAMPILAN HALAMAN SUB-MENU (di dalam beranda) ---
+   Kartu daftar isi dibuka menjadi "halaman" pada beranda ini sendiri.
+   Kontennya menyusul nanti; saat masuk & saat balik, papan daftar isi otomatis tertutup. */
+.subpage{
+  position:absolute;
+  inset:0;
+  z-index:30;
+  visibility:hidden;
+  pointer-events:none;
+  transition:visibility 0s linear .30s;
+}
+.subpage.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.sp-panel{
+  position:absolute;
+  /* Menyatu dengan posisi papan daftar isi: kiri 60 + lebar 1160 (margin 60px, tidak menempel tepi) */
+  left:60px;
+  top:124px;
+  width:1160px;
+  height:auto;
+  max-height:564px;
+  overflow:hidden;
+  /* Latar solid: teks beranda di belakangnya tidak menembus */
+  background:#FFFFFF;
+  border:1px solid rgba(11,110,106,.18);
+  border-top:none;
+  border-radius:0 0 22px 22px;
+  box-shadow:0 18px 48px rgba(11,59,58,0.22);
+  padding:26px 34px 30px;
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .22s ease, transform .26s cubic-bezier(.4,0,.2,1);
+}
+.subpage.open .sp-panel{opacity:1;transform:translateY(0);transition-delay:.45s}
+.sp-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.sp-crumbs{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--teal-soft);min-width:0}
+.sp-crumbs .sp-home{background:none;border:none;padding:0;font-family:var(--font);font-size:11.5px;font-weight:800;color:var(--teal);cursor:pointer}
+.sp-crumbs .sp-home:hover{text-decoration:underline}
+.sp-crumbs .sp-sep{color:rgba(11,110,106,.45)}
+.sp-crumbs .sp-here{color:var(--teal-deep);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-x{
+  width:38px;height:38px;border-radius:50%;background:var(--teal-deep);color:#fff;border:none;
+  font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex:none;
+  transition:background .2s ease;
+}
+.sp-x:hover{background:var(--teal)}
+.sp-body{display:flex;flex-direction:column;gap:16px;height:calc(100% - 54px)}
+.sp-hero{padding:6px 0 2px;border-bottom:1px solid rgba(11,110,106,.12)}
+.sp-badge{display:inline-block;font-size:10.5px;font-weight:800;color:var(--teal);background:rgba(11,110,106,.11);padding:4px 12px;border-radius:6px;letter-spacing:.8px;margin-bottom:10px}
+.sp-title{font-size:21px;font-weight:800;color:var(--teal-deep);line-height:1.3;margin:0 0 8px}
+.sp-meta{font-size:11px;font-weight:700;color:var(--teal-soft);letter-spacing:.3px;padding-bottom:12px}
+.sp-empty{
+  background:linear-gradient(145deg,#F3FBF9 0%,#E0F4EE 100%);
+  border:1px solid rgba(11,110,106,.16);
+  border-radius:14px;
+  padding:20px 22px;
+}
+.sp-empty h3{font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.8px;margin:0 0 6px}
+.sp-empty p{font-size:13px;line-height:1.7;color:#294B49;margin:0}
+.sp-pager{margin-top:auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;padding-top:4px}
+.sp-nav{
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(11,110,106,.16);
+  border-radius:12px;
+  padding:10px 14px;
+  text-align:left;
+  font-family:var(--font);
+  cursor:pointer;
+  transition:border-color .2s ease, box-shadow .2s ease, transform .18s ease;
+  min-width:0;
+}
+.sp-nav:hover:not(:disabled){transform:translateY(-2px);border-color:var(--teal);box-shadow:0 8px 20px rgba(11,59,58,.12)}
+.sp-nav:disabled{opacity:.35;cursor:default}
+.sp-nav .sp-dir{display:block;font-size:9.5px;font-weight:800;letter-spacing:.8px;color:var(--teal)}
+.sp-nav .sp-nav-title{display:block;font-size:12px;font-weight:700;color:var(--teal-deep);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-next{text-align:right}
+.sp-back{
+  align-self:center;background:var(--teal);color:#fff;border:none;border-radius:999px;
+  padding:11px 20px;font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 16px rgba(11,59,58,.16);transition:background .2s ease;
+}
+.sp-back:hover{background:var(--teal-deep)}
 
 .ov-x{
   position:absolute;
@@ -674,6 +759,12 @@ body.menu-locked #container{overflow:hidden}
   .ov-cards { grid-template-columns: 1fr !important; gap: 12px !important; }
   .ov-card { width: 100% !important; }
   .ov-svg { display: none !important; }
+
+  .subpage { position: fixed !important; }
+  .sp-panel { left: 16px !important; top: 30px !important; width: calc(100% - 32px) !important; max-height: 85vh !important; overflow-y: auto !important; padding: 22px 18px !important; }
+  .sp-x { position: relative !important; right: auto !important; top: auto !important; }
+  .sp-pager { grid-template-columns: 1fr !important; }
+  .sp-back { width: 100% !important; }
 }
 </style>
 </head>
@@ -1243,7 +1334,8 @@ function renderOverlays(){
       var openDelay = (1.88 + i*0.05).toFixed(2);
       /* Delay tutup berurutan mundur dari kartu terakhir ke kartu 1 */
       var closeDelay = ((total - 1 - i)*0.03).toFixed(2);
-      cards += '<div class="ov-card" style="--do:'+openDelay+'s;--dc:'+closeDelay+'s">'
+      /* Kartu sub-menu: diklik membuka tampilan halamannya di dalam beranda (isi menyusul nanti) */
+      cards += '<div class="ov-card" data-sp-menu="'+esc(menu)+'" data-sp-idx="'+i+'" style="--do:'+openDelay+'s;--dc:'+closeDelay+'s" title="Buka halaman '+esc(itemTitle)+'" aria-label="Buka halaman '+esc(itemTitle)+'">'
         + '<div>'
         + '<div class="ov-card-top"><span class="ov-num">'+String(i+1).padStart(2,"0")+'</span></div>'
         + '<div class="ov-title">'+brand(itemTitle)+'</div>'
@@ -1382,6 +1474,89 @@ function closeMenu(){
   state.activeMenu = null;
   scheduleNavHighlight();
 }
+
+/* ===== TAMPILAN HALAMAN SUB-MENU (di dalam beranda) =====
+   Kartu daftar isi dibuka menjadi "halaman" pada beranda ini sendiri.
+   Kontennya menyusul nanti; saat masuk maupun saat balik, papan daftar isi otomatis tertutup. */
+var SP = {menu:null, idx:0};
+function buildSubpage(){
+  var slide = $("[data-slide]"); if(!slide || $("[data-subpage]")) return;
+  var host = document.createElement("div");
+  host.className = "subpage"; host.setAttribute("data-subpage","");
+  host.innerHTML =
+    '<div class="sp-panel">'
+    + '<div class="sp-head">'
+    + '<div class="sp-crumbs"><button type="button" class="sp-home">Beranda</button><span class="sp-sep">›</span><span class="sp-menu-name"></span><span class="sp-sep">›</span><span class="sp-here"></span></div>'
+    + '<button type="button" class="sp-x" aria-label="Tutup halaman">✕</button>'
+    + '</div>'
+    + '<div class="sp-body">'
+    + '<div class="sp-hero"><span class="sp-badge"></span><h2 class="sp-title"></h2><div class="sp-meta"></div></div>'
+    + '<div class="sp-empty"><h3>KONTEN MENYUSUL</h3><p>Halaman untuk bagian ini masih kosong. Materi lengkapnya akan disusun dan diterbitkan kemudian.</p></div>'
+    + '<div class="sp-pager">'
+    + '<button type="button" class="sp-nav sp-prev"><span class="sp-dir">‹ SEBELUMNYA</span><span class="sp-nav-title"></span></button>'
+    + '<button type="button" class="sp-back">Kembali ke Beranda</button>'
+    + '<button type="button" class="sp-nav sp-next"><span class="sp-dir">BERIKUTNYA ›</span><span class="sp-nav-title"></span></button>'
+    + '</div>'
+    + '</div>'
+    + '</div>';
+  slide.appendChild(host);
+
+  /* Klik kartu sub-menu pada papan daftar isi */
+  var overlays = $("[data-overlays]");
+  if(overlays) overlays.addEventListener("click", function(e){
+    var card = e.target.closest ? e.target.closest(".ov-card") : null;
+    if(!card || !card.hasAttribute("data-sp-menu")) return;
+    e.preventDefault();
+    openSubpage(card.getAttribute("data-sp-menu"), parseInt(card.getAttribute("data-sp-idx"),10) || 0);
+  });
+
+  /* Interaksi di dalam halaman sub-menu */
+  host.addEventListener("click", function(e){
+    var t = e.target;
+    if(t.closest(".sp-x") || t.closest(".sp-home") || t.closest(".sp-back")){ spExit(); return; }
+    if(t.closest(".sp-prev") && SP.menu){ openSubpage(SP.menu, Math.max(0, SP.idx-1)); return; }
+    if(t.closest(".sp-next") && SP.menu){ var n = SUB_MENUS[SP.menu].items.length; openSubpage(SP.menu, Math.min(n-1, SP.idx+1)); return; }
+    if(!t.closest(".sp-panel")){ spExit(); return; }
+  });
+
+  /* Tombol back browser juga menutup halaman sub-menu */
+  window.addEventListener("popstate", function(){ if((location.hash||"") !== "#bagian") closeSubpage(true); });
+}
+function spFill(menu, idx){
+  var data = SUB_MENUS[menu]; if(!data || idx < 0 || idx >= data.items.length) return;
+  SP.menu = menu; SP.idx = idx;
+  var el = $("[data-subpage]"); if(!el) return;
+  var n = data.items.length;
+  el.querySelector(".sp-menu-name").innerHTML = brand(menu);
+  el.querySelector(".sp-here").innerHTML = brand(data.items[idx]);
+  el.querySelector(".sp-badge").innerHTML = brand("BAGIAN "+String(idx+1).padStart(2,"0")+" · "+menu.toUpperCase());
+  el.querySelector(".sp-title").innerHTML = brand(data.items[idx]);
+  el.querySelector(".sp-meta").innerHTML = brand("Bagian "+(idx+1)+" dari "+n+" · "+menu);
+  var prev = el.querySelector(".sp-prev"), next = el.querySelector(".sp-next");
+  if(idx > 0){ prev.disabled = false; prev.querySelector(".sp-nav-title").innerHTML = brand(data.items[idx-1]); }
+  else { prev.disabled = true; prev.querySelector(".sp-nav-title").textContent = ""; }
+  if(idx < n-1){ next.disabled = false; next.querySelector(".sp-nav-title").innerHTML = brand(data.items[idx+1]); }
+  else { next.disabled = true; next.querySelector(".sp-nav-title").textContent = ""; }
+}
+function openSubpage(menu, idx){
+  var el = $("[data-subpage]"); if(!el) return;
+  spFill(menu, idx);
+  if(state.activeMenu) closeMenu(); /* papan daftar isi otomatis tertutup saat masuk halaman */
+  if(!el.classList.contains("open")){
+    el.classList.add("open");
+    /* pushState: tombol back browser menjadi tombol "keluar dari halaman sub-menu" (tetap di beranda) */
+    if(history.pushState) history.pushState(null,"","#bagian");
+  }
+}
+function closeSubpage(fromPop){
+  var el = $("[data-subpage]"); if(!el || !el.classList.contains("open")) return;
+  el.classList.remove("open");
+  if(!fromPop && history.replaceState) history.replaceState(null,"",location.pathname+location.search);
+}
+function spExit(){
+  closeSubpage();
+  if((location.hash||"") === "#bagian" && history.length > 1 && history.back) history.back();
+}
 function goBeranda(){
   if(state.activeMenu) closeMenu();
   var c = $("#container"); if(c) c.scrollTop = 0;
@@ -1514,6 +1689,7 @@ function init(){
   window.addEventListener("resize", onResize);
   window.addEventListener("orientationchange", onResize);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
+  buildSubpage();
 }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
 else init();
