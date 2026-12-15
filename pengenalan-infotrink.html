@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<!-- ============================================================
+     VERSI 6 - pengenalan-infotrink.html
+     Perubahan dibanding VERSI 5:
+     1. ARAH KONTEN DIBENERKAN: fokus sekarang menjelaskan INFOTRINK-NYA
+        sendiri - apa itu, kenapa ada, apa yang dilakukannya, sifatnya,
+        anggapan yang salah, dan kedudukannya. Bukan lagi menjelaskan isi
+        / struktur / arah halaman web-nya.
+     2. DESAIN DIBUAT ULANG LAGI (semua bentuk seksi baru, tidak ada yang
+        dipakai ulang dari versi sebelumnya maupun beranda): kartu memo
+        di pembuka, entri kamus, perbandingan dua panel, diagram siklus,
+        kartu sifat warna solid, baris "disangka vs faktanya", diagram
+        naungan, dan penutup segel logo. Tanpa tombol di isi halaman.
+     3. Seluruh kalimat ditulis baru dari awal, runtut dan saling
+        nyambung: artinya -> kenapa ada -> yang dilakukan -> sifat ->
+        salah paham -> kedudukan.
+     4. Kartu papan daftar isi tetap seragam "Buka Halaman" dan papan
+        tetap TIDAK terbuka sendiri saat halaman dibuka / di-reload.
+     Jika tampilan masih lama: ganti SELURUH isi file dengan versi ini,
+     lalu muat ulang dengan Ctrl+F5.
+     ============================================================ -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mengenal INFOTRINK — Pengenalan</title>
+<meta name="description" content="INFOTRINK itu apa? Halaman ini menjelaskan dengan lengkap dan mudah dipahami: arti INFOTRINK, alasan keberadaannya, apa yang dilakukannya, sifatnya, anggapan yang sering salah, sampai kedudukannya.">
+<meta name="theme-color" content="#81F6EF">
+<link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" sizes="any">
+<link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" type="image/png" sizes="32x32">
+<link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ VARIABEL & DASAR ============ */
+:root{
+  --teal-deep:#0B3B3A;
+  --teal:#0B6E6A;
+  --teal-soft:#5B7A78;
+  --cyan:#81F6EF;
+  --gold:#D9B45B;
+  --ink:#1F2937;
+  --font:'Open Sans','Segoe UI',Tahoma,sans-serif;
+  --bg-grad:linear-gradient(180deg,#81F6EF 0%,#9CF4ED 22%,#B2FBF6 45%,#CFFCF6 68%,#E1FFFD 88%,#E8FEFC 100%);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--cyan);color:var(--teal-deep);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
+#container{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;background:var(--bg-grad)}
+body.menu-locked #container{overflow:hidden}
+/* Latar #wrapper (#0B3B3A) menutup sisa sub-piksel di bawah halaman sehingga garis tipis
+   pucat di bawah halaman hilang TOTAL, dalam mode normal maupun mode terjemahan browser,
+   pada tinggi zoom/DPI berapapun */
+#wrapper{width:100%;position:relative;overflow:hidden;background:#0B3B3A}
+#content{position:absolute;top:0;left:0;width:1280px;transform-origin:top left}
+
+/* ============ KERANGKA SLIDE + LOGO + MENU ============ */
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg-grad)}
+.hero-dim{transition:opacity .35s ease}
+.slide.menu-open .hero-dim{opacity:.18;pointer-events:none}
+
+.site-header{position:absolute;top:32px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+.logo-pill{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.12);border:1px solid rgba(255,255,255,.6);text-decoration:none;cursor:pointer}
+.logo-pill .icon{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(11,59,58,.15))}
+.logo-pill .text{width:125px;height:40px;object-fit:contain}
+.site-nav{display:flex;align-items:center;gap:32px;padding:10px 26px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.10)}
+.nav-link{font-size:15px;font-weight:600;color:var(--teal-deep);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;letter-spacing:.2px;cursor:pointer;display:inline-block;transition:color .2s,border-color .2s}
+.nav-link:hover{color:var(--teal)}
+.nav-link.on{font-weight:700;color:var(--teal);border-bottom-color:var(--teal)}
+
+/* ============ DAFTAR ISI OVERLAY (DESKTOP & LAPTOP - TANPA SCROLL & ANIMASI BERURUTAN) ============ */
+/* Papan: margin kiri/kanan 60px - dilebarkan hingga 1160px, tetap tidak menempel tepi;
+   ujung garis konektor dihias ornamen pojok kiri atas yang berkelas & bervariasi per menu */
+.overlay-menu{
+  position:absolute;
+  inset:0;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:25;
+  /* Delay visibility saat ditutup menunggu seluruh rangkaian animasi tutup selesai (~1.5s) */
+  transition:visibility 0s linear 1.60s;
+}
+.overlay-menu.open{
+  visibility:visible;
+  transition-delay:0s;
+}
+.overlay-menu.open .ov-box,
+.overlay-menu.open .ov-x{
+  pointer-events:auto;
+}
+
+.ov-svg{position:absolute;inset:0;pointer-events:none;z-index:22}
+
+/* --- URUTAN ANIMASI TUTUP (Default / Saat .open dihapus) ---
+   1. Tombol X menghilang (0.00s)
+   2. Kartu daftar isi menutup mundur dari terakhir ke pertama (0.00s - 0.35s)
+   3. Garis pembatas (0.30s) lalu Judul Header (0.42s)
+   4. Papan daftar isi MELIPAT KE ATAS mulus ke tepi atasnya (0.62s - 0.98s)
+   5. Ornamen ujung garis memudar (1.00s) -> Garis konektor menarik diri (1.12s) -> Titik awal hilang (1.38s)
+*/
+.ov-dot-start{
+  fill:var(--teal);
+  opacity:0;
+  transform:scale(0);
+  transform-origin:center;
+  transform-box:fill-box;
+  transition:opacity .18s ease 1.38s, transform .18s ease 1.38s;
+}
+/* Ornamen ujung garis di pojok kiri atas papan:
+   bead diamond + cincin + halo lembut + segmen aksen emas (warna bervariasi per menu lewat --acc / --acc2) */
+.ov-bead{
+  fill:var(--acc,#D9B45B);
+  stroke:var(--teal-deep);
+  stroke-width:1.5;
+  opacity:0;
+  transform:scale(0);
+  transform-origin:center;
+  transform-box:fill-box;
+  transition:opacity .16s ease 1.00s, transform .16s ease 1.00s;
+}
+.ov-ring{
+  fill:none;
+  stroke:var(--acc2,#0B6E6A);
+  stroke-width:2;
+  opacity:0;
+  transform:scale(.4);
+  transform-origin:center;
+  transform-box:fill-box;
+  transition:opacity .16s ease 1.00s, transform .16s ease 1.00s;
+}
+.ov-halo{
+  fill:var(--acc,#D9B45B);
+  opacity:0;
+  transform:scale(.4);
+  transform-origin:center;
+  transform-box:fill-box;
+  transition:opacity .16s ease 1.00s, transform .16s ease 1.00s;
+}
+.ov-accent{
+  stroke:var(--acc,#D9B45B);
+  stroke-width:3;
+  fill:none;
+  stroke-linecap:round;
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  transition:stroke-dashoffset .18s cubic-bezier(.4,0,.2,1) 1.00s;
+}
+.ov-line{
+  stroke:var(--teal);
+  stroke-width:3;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  transition:stroke-dashoffset .30s cubic-bezier(.4,0,.2,1) 1.12s;
+}
+.ov-box{
+  position:absolute;
+  /* Papan dilebarkan: margin kiri-kanan 60px dari kanvas 1280px (lebar 1160px),
+     tetap tidak menempel dan tidak menabrak tepi */
+  left:60px;
+  top:124px;
+  width:1160px;
+  height:auto;
+  max-height:564px;
+  overflow:hidden;
+  background:rgba(255,255,255,.98);
+  border:1px solid rgba(11,110,106,.18);
+  border-top:none;
+  border-radius:0 0 22px 22px;
+  box-shadow:0 18px 48px rgba(11,59,58,0.22);
+  z-index:15;
+  padding:26px 34px 30px;
+  opacity:0;
+  transform:scaleY(0.02) translateY(-4px);
+  transform-origin:center top;
+  transition:transform .36s cubic-bezier(.55,.06,.68,.19) .62s, opacity .16s ease .82s;
+}
+.ov-head{
+  padding-right:56px;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .18s ease .42s, transform .18s ease .42s;
+}
+.ov-h2{font-size:26px;font-weight:800;color:var(--teal-deep);margin:0;letter-spacing:-.3px;line-height:1.25}
+.ov-desc{font-size:14.5px;color:var(--teal-soft);margin:5px 0 0;font-weight:500;line-height:1.45}
+.ov-divider{
+  height:2px;
+  background:linear-gradient(90deg,var(--teal),rgba(11,110,106,.12));
+  margin:14px 0 18px;
+  opacity:0;
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:opacity .16s ease .30s, transform .18s ease .30s;
+}
+.ov-cards{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:14px;
+}
+.ov-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:15px 18px;
+  background:linear-gradient(145deg,#F3FBF9 0%,#E0F4EE 100%);
+  border-radius:14px;
+  border:1px solid rgba(11,110,106,.16);
+  box-shadow:0 4px 14px rgba(11,59,58,.05);
+  opacity:0;
+  transform:translateY(16px) scale(.97);
+  transition:opacity .18s ease var(--dc, 0s), transform .2s ease var(--dc, 0s), border-color .2s ease, box-shadow .2s ease;
+}
+.ov-card{cursor:default}
+/* Hanya kalimat "Buka Halaman" yang menjadi tautan ke halaman HTML-nya */
+a.ov-status{color:#fff;text-decoration:none;cursor:pointer}
+a.ov-status:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.ov-card:hover{
+  transform:translateY(-3px) scale(1);
+  box-shadow:0 10px 24px rgba(11,59,58,.13);
+  border-color:var(--teal);
+  transition-delay:0s !important;
+}
+.ov-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ov-num{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal);background:rgba(11,110,106,.11);padding:3px 9px;border-radius:6px;letter-spacing:.6px}
+.ov-title{font-size:15px;font-weight:700;color:var(--teal-deep);min-height:38px;line-height:1.35;margin-bottom:10px}
+.ov-status{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.3px;width:fit-content;transition:background .2s ease}
+.ov-card:hover .ov-status{background:var(--teal-deep)}
+
+.ov-x{
+  position:absolute;
+  left:1162px;
+  top:144px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--teal-deep);
+  color:#fff;
+  border:none;
+  font-family:var(--font);
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:20;
+  opacity:0;
+  transform:scale(0) rotate(-90deg);
+  box-shadow:0 4px 12px rgba(11,59,58,.25);
+  transition:opacity .16s ease 0s, transform .18s ease 0s, background .2s ease;
+}
+
+/* --- URUTAN ANIMASI BUKA (Saat class .open aktif) ---
+   1. Titik awal muncul di menu (0.05s)
+   2. Garis konektor mengalir dari menu ke pojok kiri atas papan (0.27s)
+   3. Ornamen ujung garis muncul di pojok kiri atas: bead diamond (0.63s) -> halo (0.69s) -> cincin (0.71s) -> segmen aksen emas (0.78s)
+   4. Papan daftar isi terbuka mengurai turun dari tepi atasnya (1.00s)
+   5. Judul & deskripsi muncul (1.36s)
+   6. Garis pembatas memanjang dari kiri ke kanan (1.58s)
+   7. Kartu daftar isi muncul berurutan satu per satu (--do: 1.88s + i*0.05s)
+   8. Tombol tutup X berputar masuk terakhir (--xd, setelah kartu terakhir selesai)
+*/
+.overlay-menu.open .ov-dot-start{
+  opacity:1;
+  transform:scale(1);
+  transition:opacity .18s ease .05s, transform .18s cubic-bezier(.34,1.56,.64,1) .05s;
+}
+.overlay-menu.open .ov-line{
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset .34s cubic-bezier(.4,0,.2,1) .27s;
+}
+.overlay-menu.open .ov-bead{
+  opacity:1;
+  transform:scale(1);
+  transition:opacity .18s ease .63s, transform .22s cubic-bezier(.34,1.56,.64,1) .63s;
+}
+.overlay-menu.open .ov-halo{
+  opacity:.16;
+  transform:scale(1);
+  transition:opacity .24s ease .69s, transform .24s cubic-bezier(.34,1.56,.64,1) .69s;
+}
+.overlay-menu.open .ov-ring{
+  opacity:1;
+  transform:scale(1);
+  transition:opacity .22s ease .71s, transform .22s cubic-bezier(.34,1.56,.64,1) .71s;
+}
+.overlay-menu.open .ov-accent{
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset .22s cubic-bezier(.4,0,.2,1) .78s;
+}
+.overlay-menu.open .ov-box{
+  opacity:1;
+  transform:scaleY(1) translateY(0);
+  transition:opacity .28s ease 1.00s, transform .36s cubic-bezier(.22,1,.36,1) 1.00s;
+}
+.overlay-menu.open .ov-head{
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity .24s ease 1.36s, transform .24s ease 1.36s;
+}
+.overlay-menu.open .ov-divider{
+  opacity:1;
+  transform:scaleX(1);
+  transition:opacity .22s ease 1.58s, transform .26s cubic-bezier(.22,1,.36,1) 1.58s;
+}
+.overlay-menu.open .ov-card{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition:opacity .24s ease var(--do, 1.88s), transform .26s cubic-bezier(.22,1,.36,1) var(--do, 1.88s), border-color .2s ease, box-shadow .2s ease;
+}
+.overlay-menu.open .ov-x{
+  opacity:1;
+  transform:scale(1) rotate(0deg);
+  transition:opacity .22s ease var(--xd, 2.3s), transform .26s cubic-bezier(.34,1.56,.64,1) var(--xd, 2.3s), background .2s ease;
+}
+.overlay-menu.open .ov-x:hover{
+  background:#d32f2f;
+  transform:scale(1.1) rotate(0deg);
+  transition-delay:0s !important;
+}
+
+/* =========================================================
+   MEDIA QUERY RESPONSIVE KHUSUS PERANGKAT HP & TABLET (MAX 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  body { overflow: auto !important; }
+  #container { position: relative !important; inset: auto !important; height: auto !important; overflow: visible !important; }
+  #wrapper { height: auto !important; overflow: visible !important; }
+  #content { position: relative !important; width: 100% !important; transform: none !important; zoom: 1 !important; }
+
+  /* Gradasi latar mengisi seluruh layar HP (tanpa batas perubahan warna di tengah layar) */
+  .slide { width: 100% !important; height: auto !important; min-height: 100vh !important; padding: 20px 20px 40px !important; }
+  .site-header { position: relative !important; top: 0 !important; left: 0 !important; right: 0 !important; flex-direction: column !important; align-items: stretch !important; gap: 15px; padding: 0 !important; margin-bottom: 25px; }
+  .site-nav { width: 100% !important; justify-content: space-between !important; gap: 8px; padding: 10px 14px; overflow-x: auto; }
+  .nav-link { font-size: 12.5px !important; white-space: nowrap; }
+
+  .overlay-menu { position: fixed !important; }
+  .ov-box { left: 16px !important; top: 30px !important; width: calc(100% - 32px) !important; height: auto !important; max-height: 85vh !important; overflow-y: auto !important; padding: 24px 18px !important; }
+  .ov-x { left: auto !important; right: 16px !important; top: 16px !important; z-index: 30 !important; }
+  .ov-cards { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .ov-card { width: 100% !important; }
+  .ov-svg { display: none !important; }
+}
+
+/* =========================================================
+   DESAIN ISI HALAMAN "MENGENAL INFOTRINK" - GAYA VERSI 6
+   Fokus: menjelaskan INFOTRINK-nya sendiri. Semua bentuk seksi
+   baru lagi (tidak memakai ulang bentuk versi sebelumnya maupun
+   beranda), tetap tanpa tombol di isi halaman.
+   ========================================================= */
+.sections{position:relative;width:1280px}
+
+/* --- Pembuka: kartu memo di tengah slide (TANPA TOMBOL) --- */
+.k-hero{position:absolute;top:112px;left:70px;right:70px;bottom:40px;display:flex;align-items:center;justify-content:center;z-index:3}
+.k-memo{width:800px;max-width:100%;background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 22px 52px rgba(11,59,58,.18);padding:42px 56px 36px;text-align:center;position:relative}
+.k-memo::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,var(--teal) 0%,var(--gold) 50%,var(--teal) 100%)}
+.k-kick{display:inline-flex;align-items:center;gap:9px;border:1.5px solid rgba(11,110,106,.35);border-radius:999px;padding:6px 16px;font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--teal);text-transform:uppercase;background:rgba(255,255,255,.7)}
+.k-kick i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.k-hero h1{font-size:46px;font-weight:800;color:var(--teal-deep);margin:18px 0 12px;letter-spacing:-.8px;line-height:1.15}
+.k-hero .tag{font-size:15px;font-weight:700;color:var(--teal);letter-spacing:.3px;margin-bottom:16px}
+.k-hero .lead{font-size:14.5px;line-height:1.7;color:#2E4A47;max-width:560px;margin:0 auto;text-align:justify;text-justify:inter-word}
+.k-toc{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-top:24px;padding-top:18px;border-top:1px dashed rgba(11,110,106,.3)}
+.k-toc span{font-size:12px;color:#43655F;font-weight:600}
+.k-toc span b{color:var(--gold);font-weight:800;margin-right:5px}
+
+/* --- Dasar seksi: kepala bergaya "bab" dengan nomor bayangan --- */
+.k-sec{position:relative;padding:72px 90px;overflow:hidden}
+.k-sec::after{content:attr(data-no);position:absolute;top:30px;right:52px;font-size:92px;font-weight:800;color:rgba(11,110,106,.08);line-height:1;letter-spacing:-2px;pointer-events:none}
+.k-bg-white{background:#fff;border-top:1px solid rgba(11,110,106,.08)}
+.k-bg-mint{background:#EAF7F2}
+.k-bg-cream{background:#FFFCF1}
+.k-bg-stripes{background:#fff;background-image:repeating-linear-gradient(135deg,rgba(11,110,106,.04) 0 2px,transparent 2px 18px);border-top:1px solid rgba(11,110,106,.08)}
+.k-sec .k-kick{margin-bottom:16px}
+.k-h2{position:relative;font-size:28px;font-weight:800;color:var(--teal-deep);margin:0 0 14px;letter-spacing:-.2px;line-height:1.3;padding-bottom:12px}
+.k-h2::after{content:"";position:absolute;left:0;bottom:0;width:70px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.k-sub{font-size:14.5px;color:#43655F;line-height:1.75;max-width:860px;margin:0;text-align:justify;text-justify:inter-word}
+
+/* --- 01 ARTINYA: entri kamus --- */
+.k-dic{max-width:840px;margin:14px auto 0;background:#fff;border:1.5px solid rgba(11,110,106,.22);border-radius:18px;padding:34px 44px 30px;box-shadow:0 12px 30px rgba(11,59,58,.08)}
+.k-dic-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.k-dic-top .word{font-size:34px;font-weight:800;color:var(--teal-deep);letter-spacing:.5px}
+.k-dic-top .baca{font-size:13px;color:#57706C;font-weight:500}
+.k-dic .jenis{display:inline-block;margin-top:10px;background:rgba(11,110,106,.1);color:var(--teal);border-radius:8px;padding:4px 13px;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.k-dic .arti{margin-top:14px;font-size:16px;line-height:1.75;color:#21423F;text-align:justify;text-justify:inter-word}
+.k-dic .arti b{color:var(--teal-deep)}
+.k-dic .ibarat{margin-top:16px;display:flex;gap:12px;align-items:flex-start;padding:13px 18px;background:#FFFCF1;border:1px dashed rgba(217,180,91,.65);border-radius:12px;font-size:13.5px;color:#6B5A2E;line-height:1.6}
+.k-dic .ibarat b{color:#8A6E2F;white-space:nowrap;font-size:12px;letter-spacing:1px;margin-top:2px}
+.k-dic .kalimat{margin-top:14px;font-size:13.5px;color:#43655F;line-height:1.65;padding-left:14px;border-left:3px solid var(--gold)}
+.k-dic .kalimat b{color:var(--teal);font-size:12px;letter-spacing:1px}
+
+/* --- 02 KENAPA ADA: perbandingan dua panel --- */
+.k-duo{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch;margin-top:12px}
+.k-duo-card{border-radius:18px;padding:24px 30px}
+.k-duo-tanpa{background:#F1F4F3;border:1px solid rgba(11,59,58,.12)}
+.k-duo-dengan{background:var(--teal-deep);color:#fff;box-shadow:0 14px 32px rgba(11,59,58,.22)}
+.k-duo-card h3{font-size:16px;font-weight:800;margin:0;color:var(--teal-deep)}
+.k-duo-dengan h3{color:var(--cyan)}
+.k-duo-card small{display:block;font-size:11.5px;margin-top:3px;color:#57706C}
+.k-duo-dengan small{color:rgba(255,255,255,.7)}
+.k-duo-card ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
+.k-duo-card li{display:flex;gap:10px;font-size:13.5px;line-height:1.6;align-items:flex-start;color:#2E4A47}
+.k-duo-dengan li{color:rgba(255,255,255,.92)}
+.k-duo-card li svg{flex-shrink:0;margin-top:2px}
+.k-duo-mid{display:flex;align-items:center;justify-content:center}
+.k-duo-arrow{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--teal-deep);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;box-shadow:0 6px 16px rgba(217,180,91,.45)}
+
+/* --- 03 YANG DILAKUKAN: diagram siklus 4 langkah --- */
+.k-loop{display:flex;align-items:stretch;margin-top:26px}
+.k-lo{flex:1;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 8px 20px rgba(11,59,58,.08);position:relative}
+.k-lo .num{position:absolute;top:-14px;left:22px;width:30px;height:30px;border-radius:50%;background:var(--acc,var(--teal));color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(11,59,58,.2)}
+.k-lo:nth-child(odd) .num{background:var(--acc,var(--teal))}
+.k-lo h3{font-size:16px;font-weight:800;color:var(--teal-deep);margin:4px 0 7px}
+.k-lo p{font-size:13px;color:#44645F;line-height:1.62;margin:0;text-align:justify;text-justify:inter-word}
+.k-lo-arr{display:flex;align-items:center;padding:0 12px;color:var(--gold);font-size:24px;font-weight:800;flex-shrink:0}
+.k-return{position:relative;width:72%;height:52px;margin:6px auto 0;border:2px dashed rgba(11,110,106,.4);border-top:none;border-radius:0 0 26px 26px}
+.k-return-label{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#FFFCF1;padding:0 18px;font-size:12.5px;color:#57706C;font-weight:600;white-space:nowrap}
+.k-ret-mob{display:none}
+
+/* --- 04 SIFATNYA: kartu warna solid + satu kartu garis --- */
+.k-tr{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:14px}
+.k-tr-card{border-radius:16px;padding:24px 22px;color:#fff;box-shadow:0 10px 24px rgba(11,59,58,.14)}
+.k-tr-card .ic{width:40px;height:40px;transform:rotate(45deg);border-radius:9px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 0 18px 6px}
+.k-tr-card .ic svg{transform:rotate(-45deg)}
+.k-tr-card h3{font-size:16.5px;font-weight:800;margin:0 0 8px}
+.k-tr-card p{font-size:13px;line-height:1.65;margin:0;opacity:.94;text-align:justify;text-justify:inter-word}
+.k-tr-deep{background:var(--teal-deep)}
+.k-tr-teal{background:var(--teal)}
+.k-tr-gold{background:var(--gold);color:#4A3B14}
+.k-tr-gold .ic{background:rgba(255,255,255,.4)}
+.k-tr-gold p{opacity:1;color:#5C4B1B}
+.k-tr-line{background:#fff;border:1.5px solid rgba(11,110,106,.3);color:var(--teal-deep);box-shadow:none}
+.k-tr-line .ic{background:rgba(11,110,106,.1)}
+.k-tr-line p{opacity:1;color:#44645F}
+
+/* --- 05 SALAH PAHAM: baris disangka vs faktanya --- */
+.k-mis{max-width:920px;margin:14px auto 0}
+.k-mis-row{display:grid;grid-template-columns:1fr 44px 1fr;align-items:stretch;margin-bottom:14px}
+.k-mis-row:last-child{margin-bottom:0}
+.k-mis-a,.k-mis-b{border-radius:14px;padding:14px 20px}
+.k-mis-a{background:#F1F4F3;border:1px solid rgba(11,59,58,.12)}
+.k-mis-b{background:#E7F5EF;border:1px solid rgba(11,110,106,.2)}
+.k-mis .lbl{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:5px}
+.k-mis-a .lbl{color:#8C6D2B}
+.k-mis-b .lbl{color:var(--teal)}
+.k-mis .lbl svg{flex-shrink:0}
+.k-mis p{margin:0;font-size:13.5px;line-height:1.6;color:#2E4A47}
+.k-mis-mid{display:flex;align-items:center;justify-content:center}
+.k-mis-mid .pt{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--teal-deep);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;box-shadow:0 4px 10px rgba(217,180,91,.4)}
+
+/* --- 06 KEDUDUKANNYA: diagram naungan --- */
+.k-shelter{max-width:880px;margin:20px auto 0;text-align:center}
+.k-roof{display:inline-block;background:var(--teal-deep);color:#fff;border-radius:14px;padding:16px 38px;box-shadow:0 12px 26px rgba(11,59,58,.2)}
+.k-roof b{font-size:16px;letter-spacing:.5px}
+.k-roof span{display:block;font-size:12px;color:rgba(255,255,255,.75);margin-top:4px}
+.k-wires{position:relative;height:58px;max-width:660px;margin:0 auto}
+.k-wire{position:absolute;top:0;bottom:8px;width:2px;background:repeating-linear-gradient(180deg,rgba(11,110,106,.55) 0 5px,transparent 5px 10px)}
+.k-wire::after{content:"";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%) rotate(45deg);width:8px;height:8px;border-right:2px solid rgba(11,110,106,.55);border-bottom:2px solid rgba(11,110,106,.55)}
+.k-wires .w1{left:11%}
+.k-wires .w2{left:50%}
+.k-wires .w3{right:11%}
+.k-own{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:660px;margin:0 auto}
+.k-own-card{background:#fff;border:1.5px solid rgba(11,110,106,.28);border-radius:14px;padding:16px 16px 14px}
+.k-own-card .ic{width:36px;height:36px;border-radius:50%;background:rgba(11,110,106,.1);color:var(--teal);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.k-own-card b{display:block;font-size:13.5px;color:var(--teal-deep)}
+.k-own-card span{display:block;font-size:11.5px;color:#57706C;margin-top:4px}
+.k-roofnote{margin-top:20px;font-size:13.5px;color:#43655F;line-height:1.6;text-align:center}
+
+/* --- Penutup: segel logo + pernyataan (TANPA TOMBOL) --- */
+.k-close{padding:86px 90px;text-align:center;background:#fff;border-top:1px solid rgba(11,110,106,.08);position:relative}
+.k-seal{width:118px;height:118px;border-radius:50%;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 26px;background:#fff;box-shadow:0 12px 28px rgba(217,180,91,.32)}
+.k-seal img{width:62px;height:62px;object-fit:contain}
+.k-close h2{font-size:26px;font-weight:800;color:var(--teal-deep);max-width:780px;margin:0 auto 16px;line-height:1.55;letter-spacing:-.2px}
+.k-close h2 em{font-style:normal;color:var(--teal);border-bottom:3px solid var(--gold)}
+.k-close p{font-size:14.5px;color:#43655F;max-width:620px;margin:0 auto;line-height:1.8;text-align:justify;text-justify:inter-word}
+
+/* --- Footer tipis satu baris (latar krem, garis putus-putus) --- */
+.k-foot{background:#FFFCF1;border-top:2px dashed rgba(11,110,106,.22);padding:24px 80px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.k-foot img.icon{width:30px;height:30px;object-fit:contain}
+.k-foot img.text{width:94px;height:30px;object-fit:contain}
+.k-foot .line{font-size:12px;color:#57706C;flex:1;min-width:240px;line-height:1.6}
+.k-foot .r{font-size:10.5px;letter-spacing:2px;color:var(--teal);font-weight:800;text-transform:uppercase}
+
+/* =========================================================
+   RESPONSIVE KONTEN (HP & TABLET, MAX 768px)
+   ========================================================= */
+@media (max-width: 768px){
+  .sections{width:100% !important}
+  .k-hero{position:static !important;padding:26px 0 0 !important;left:0 !important;right:0 !important;top:0 !important;bottom:0 !important}
+  .k-memo{padding:30px 22px 26px !important;border-radius:16px}
+  .k-memo::before{border-radius:16px 16px 0 0}
+  .k-hero h1{font-size:28px !important;letter-spacing:-.4px;margin-top:14px}
+  .k-hero .tag{font-size:13px !important}
+  .k-hero .lead{font-size:13.5px !important}
+  .k-toc{gap:6px 14px !important;padding-top:14px !important}
+  .k-toc span{font-size:11px !important}
+  .k-sec{padding:50px 20px !important}
+  .k-sec::after{display:none !important}
+  .k-h2{font-size:21px !important;padding-bottom:10px !important}
+  .k-sub{font-size:13.5px !important}
+  .k-dic{padding:24px 20px !important}
+  .k-dic-top .word{font-size:26px !important}
+  .k-dic .arti{font-size:14.5px !important}
+  .k-duo{grid-template-columns:1fr !important;gap:14px}
+  .k-duo-mid{padding:0 !important}
+  .k-duo-arrow{transform:rotate(90deg)}
+  .k-loop{flex-direction:column !important;gap:14px}
+  .k-lo-arr{transform:rotate(90deg);padding:0 !important;justify-content:center}
+  .k-return{display:none !important}
+  .k-ret-mob{display:flex !important;align-items:center;gap:10px;margin-top:16px;font-size:12.5px;color:#57706C;font-weight:600;justify-content:center}
+  .k-tr{grid-template-columns:1fr !important;gap:14px}
+  .k-mis-row{grid-template-columns:1fr !important;gap:10px}
+  .k-mis-mid{padding:0 !important}
+  .k-mis-mid .pt{transform:rotate(90deg)}
+  .k-wires{max-width:100% !important;height:44px !important}
+  .k-wires .w1{left:33% !important}
+  .k-wires .w3{right:33% !important}
+  .k-own{grid-template-columns:1fr !important;gap:12px;max-width:100% !important}
+  .k-roof{padding:14px 22px !important}
+  .k-close{padding:60px 20px !important}
+  .k-close h2{font-size:20px !important}
+  .k-close p{font-size:13.5px !important}
+  .k-seal{width:96px !important;height:96px !important;margin-bottom:20px !important}
+  .k-seal img{width:50px !important;height:50px !important}
+  .k-foot{padding:20px !important;flex-direction:column;align-items:flex-start;gap:10px}
+}
+</style>
+</head>
+<body>
+<main id="container">
+  <div id="wrapper">
+    <div id="content">
+
+      <!-- ============ KERANGKA SLIDE: LOGO, MENU & KARTU MEMO PEMBUKA (TANPA TOMBOL) ============ -->
+      <div class="slide" data-slide>
+        <div class="hero-dim">
+          <header class="site-header">
+            <a class="logo-pill" href="index.html" aria-label="Kembali ke Beranda">
+              <img class="icon" src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK">
+              <img class="text" src="Logo 3D Glossy INFOTRINK Kuning Biru.png" alt="INFOTRINK">
+            </a>
+            <nav class="site-nav">
+              <a class="nav-link" href="index.html">Beranda</a>
+              <a class="nav-link" href="#" data-nav="Publikasi">Publikasi</a>
+              <a class="nav-link" href="#" data-nav="Informasi">Informasi</a>
+              <a class="nav-link" href="#" data-nav="Galeri">Galeri</a>
+              <a class="nav-link" href="#" data-nav="Mengenal INFOTRINK"><span translate="no">Mengenal INFOTRINK</span></a>
+            </nav>
+          </header>
+
+          <div class="k-hero">
+            <div class="k-memo">
+              <span class="k-kick"><i></i>MENGENAL INFOTRINK</span>
+              <h1><span translate="no">INFOTRINK</span> itu apa?</h1>
+              <div class="tag">Mengolah Pengetahuan Menjadi Wawasan Bermakna</div>
+              <p class="lead">Satu pertanyaan, dijawab tuntas di halaman ini: mulai dari apa arti <span translate="no">INFOTRINK</span>, kenapa ia ada, apa saja yang dilakukannya, sampai bagaimana kedudukannya &mdash; dengan bahasa yang sederhana.</p>
+              <div class="k-toc">
+                <span><b>01</b>Artinya</span>
+                <span><b>02</b>Kenapa ada</span>
+                <span><b>03</b>Yang dilakukan</span>
+                <span><b>04</b>Sifatnya</span>
+                <span><b>05</b>Salah paham</span>
+                <span><b>06</b>Kedudukannya</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlays" data-overlays></div>
+      </div>
+
+      <!-- ============ ISI: FOKUS PADA INFOTRINK-NYA SENDIRI ============ -->
+      <div class="sections">
+
+        <!-- 01 ARTINYA: ENTRI KAMUS -->
+        <section class="k-sec k-bg-white" data-no="01">
+          <span class="k-kick"><i></i>ARTINYA</span>
+          <h2 class="k-h2">Definisi resminya</h2>
+          <p class="k-sub">Cara paling tepat mengenal sesuatu adalah mulai dari artinya. Ini dia, ditulis seperti entri kamus:</p>
+          <div class="k-dic">
+            <div class="k-dic-top">
+              <span class="word" translate="no">INFOTRINK</span>
+              <span class="baca">(baca: in-fo-trink)</span>
+            </div>
+            <span class="jenis">NAMA &mdash; IDENTITAS SEBUAH WADAH</span>
+            <p class="arti"><b>Wadah untuk perjalanan gagasan dan karya.</b> Ia menghimpun informasi dan dokumentasinya, menatanya, lalu menyajikannya supaya mudah dipahami siapa pun yang membacanya.</p>
+            <div class="ibarat">
+              <b>IBARATNYA</b>
+              <span>Seperti buku catatan perjalanan &mdash; yang ditulis bukan cuma tujuan akhirnya, tapi juga jalan yang dilalui sampai sampai di sana.</span>
+            </div>
+            <p class="kalimat"><b>DALAM KALIMAT &mdash;</b> &ldquo;Rancangannya sudah sampai tahap pelaksanaan, catatan perkembangannya tercatat di <span translate="no">INFOTRINK</span>.&rdquo;</p>
+          </div>
+        </section>
+
+        <!-- 02 KENAPA ADA: PERBANDINGAN DUA PANEL -->
+        <section class="k-sec k-bg-mint" data-no="02">
+          <span class="k-kick"><i></i>KENAPA ADA</span>
+          <h2 class="k-h2">Kenapa INFOTRINK perlu ada?</h2>
+          <p class="k-sub">Alasannya sederhana: ada masalah yang sering terjadi pada perjalanan gagasan dan karya. Bandingkan dua keadaan ini:</p>
+          <div class="k-duo">
+            <div class="k-duo-card k-duo-tanpa">
+              <h3>Tanpa wadah seperti ini</h3>
+              <small>keadaan yang paling sering terjadi</small>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9A5B4F" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Sebuah karya hanya dikenal lewat hasil akhirnya.</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9A5B4F" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Awal mula dan tahapan pentingnya tidak tercatat.</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9A5B4F" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Orang lain sulit paham bagaimana semuanya dimulai.</span></li>
+              </ul>
+            </div>
+            <div class="k-duo-mid"><span class="k-duo-arrow">&rarr;</span></div>
+            <div class="k-duo-card k-duo-dengan">
+              <h3>Dengan <span translate="no">INFOTRINK</span></h3>
+              <small>keadaan yang diupayakan</small>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D9B45B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Awal mula, proses, dan hasil terbaca jadi satu utasan.</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D9B45B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Perkembangannya bisa diikuti dari waktu ke waktu.</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D9B45B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Pengetahuannya dirawat, tidak hilang di tengah jalan.</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 YANG DILAKUKAN: DIAGRAM SIKLUS -->
+        <section class="k-sec k-bg-cream" data-no="03">
+          <span class="k-kick"><i></i>YANG DILAKUKAN</span>
+          <h2 class="k-h2">Apa yang INFOTRINK lakukan?</h2>
+          <p class="k-sub">Empat pekerjaan yang dijalankan berulang-ulang &mdash; bukan sekali jadi:</p>
+          <div class="k-loop">
+            <div class="k-lo" style="--acc:#0B6E6A">
+              <span class="num">1</span>
+              <h3>Menghimpun</h3>
+              <p>Mengumpulkan informasi dan dokumentasi langsung dari sumbernya.</p>
+            </div>
+            <div class="k-lo-arr">&rarr;</div>
+            <div class="k-lo" style="--acc:#D9B45B">
+              <span class="num">2</span>
+              <h3>Menata</h3>
+              <p>Merapikan semuanya supaya runtut dan mudah dicari.</p>
+            </div>
+            <div class="k-lo-arr">&rarr;</div>
+            <div class="k-lo" style="--acc:#0B3B3A">
+              <span class="num">3</span>
+              <h3>Menyajikan</h3>
+              <p>Menampilkan gambaran yang jujur dan gampang dicerna.</p>
+            </div>
+            <div class="k-lo-arr">&rarr;</div>
+            <div class="k-lo" style="--acc:#0B6E6A">
+              <span class="num">4</span>
+              <h3>Memperbarui</h3>
+              <p>Menyesuaikan isinya setiap ada kemajuan baru.</p>
+            </div>
+          </div>
+          <div class="k-return"><span class="k-return-label">&hellip;lalu kembali mengumpulkan lagi &mdash; berulang selama perjalanannya masih berjalan</span></div>
+          <div class="k-ret-mob">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E6A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>&hellip;lalu kembali mengumpulkan lagi &mdash; berulang selama perjalanannya masih berjalan</span>
+          </div>
+        </section>
+
+        <!-- 04 SIFATNYA: KARTU WARNA SOLID -->
+        <section class="k-sec k-bg-stripes" data-no="04">
+          <span class="k-kick"><i></i>SIFATNYA</span>
+          <h2 class="k-h2">Seperti apa sifat INFOTRINK?</h2>
+          <p class="k-sub">Sifat inilah yang nampak di semua penyajiannya &mdash; empat kata, empat kebiasaan:</p>
+          <div class="k-tr">
+            <div class="k-tr-card k-tr-deep">
+              <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <h3>Jujur</h3>
+              <p>Status sesuatu dijelaskan sebagaimana adanya &mdash; tidak dibumbui, tidak dipoles.</p>
+            </div>
+            <div class="k-tr-card k-tr-teal">
+              <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <h3>Terbuka</h3>
+              <p>Siapa pun boleh melihat dan mengikuti perkembangan yang dicatat.</p>
+            </div>
+            <div class="k-tr-card k-tr-gold">
+              <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A3B14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+              <h3>Bertahap</h3>
+              <p>Dibangun pelan-pelan sesuai kesiapan &mdash; tidak terburu-buru demi terlihat cepat.</p>
+            </div>
+            <div class="k-tr-card k-tr-line">
+              <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6E6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+              <h3>Apa adanya</h3>
+              <p>Tidak ada penampilan berlebihan; yang tampil memang yang ada.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 SALAH PAHAM: BARIS DISANGKA VS FAKTANYA -->
+        <section class="k-sec k-bg-mint" data-no="05">
+          <span class="k-kick"><i></i>SALAH PAHAM</span>
+          <h2 class="k-h2">Yang sering disangka salah</h2>
+          <p class="k-sub">Karena namanya masih baru, beberapa anggapan tentang INFOTRINK perlu diluruskan:</p>
+          <div class="k-mis">
+            <div class="k-mis-row">
+              <div class="k-mis-a">
+                <span class="lbl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A5B4F" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>SERING DISANGKA</span>
+                <p>INFOTRINK adalah perusahaan yang menjual produk.</p>
+              </div>
+              <div class="k-mis-mid"><span class="pt">&rarr;</span></div>
+              <div class="k-mis-b">
+                <span class="lbl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B6E6A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>FAKTANYA</span>
+                <p>Tidak ada produk yang dijual &mdash; INFOTRINK tidak berdagang.</p>
+              </div>
+            </div>
+            <div class="k-mis-row">
+              <div class="k-mis-a">
+                <span class="lbl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A5B4F" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>SERING DISANGKA</span>
+                <p>Ia lembaga atau organisasi resmi.</p>
+              </div>
+              <div class="k-mis-mid"><span class="pt">&rarr;</span></div>
+              <div class="k-mis-b">
+                <span class="lbl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B6E6A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>FAKTANYA</span>
+                <p>Ia tidak punya struktur seperti itu &mdash; hanya nama untuk sebuah wadah.</p>
+              </div>
+            </div>
+            <div class="k-mis-row">
+              <div class="k-mis-a">
+                <span class="lbl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A5B4F" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>SERING DISANGKA</span>
+                <p>Semua karya di dalamnya milik INFOTRINK.</p>
+              </div>
+              <div class="k-mis-mid"><span class="pt">&rarr;</span></div>
+              <div class="k-mis-b">
+                <span class="lbl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B6E6A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>FAKTANYA</span>
+                <p>Tiap karya tetap milik pihak yang mengelolanya.</p>
+              </div>
+            </div>
+            <div class="k-mis-row">
+              <div class="k-mis-a">
+                <span class="lbl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A5B4F" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>SERING DISANGKA</span>
+                <p>Ini profil promosi sebuah usaha.</p>
+              </div>
+              <div class="k-mis-mid"><span class="pt">&rarr;</span></div>
+              <div class="k-mis-b">
+                <span class="lbl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B6E6A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>FAKTANYA</span>
+                <p>Tujuannya berbagi pengetahuan, bukan menawarkan jasa.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 KEDUDUKANNYA: DIAGRAM NAUNGAN -->
+        <section class="k-sec k-bg-cream" data-no="06">
+          <span class="k-kick"><i></i>KEDUDUKANNYA</span>
+          <h2 class="k-h2">Menaungi, bukan memiliki</h2>
+          <p class="k-sub">Ini bagian yang paling penting dipahami. Perhatikan gambar sederhana ini:</p>
+          <div class="k-shelter">
+            <div class="k-roof">
+              <b translate="no">INFOTRINK</b>
+              <span>wadah &mdash; menaungi perjalanan gagasan dan karya</span>
+            </div>
+            <div class="k-wires">
+              <span class="k-wire w1"></span>
+              <span class="k-wire w2"></span>
+              <span class="k-wire w3"></span>
+            </div>
+            <div class="k-own">
+              <div class="k-own-card">
+                <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+                <b>Gagasan &amp; rencananya</b>
+                <span>tetap milik pengelolanya</span>
+              </div>
+              <div class="k-own-card">
+                <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                <b>Riset &amp; datanya</b>
+                <span>tetap milik pengelolanya</span>
+              </div>
+              <div class="k-own-card">
+                <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+                <b>Karya &amp; dokumennya</b>
+                <span>tetap milik pengelolanya</span>
+              </div>
+            </div>
+            <p class="k-roofnote">Singkatnya: INFOTRINK memperkenalkan dan merawat dokumentasinya &mdash; tidak pernah mengambil alih kepemilikan siapa pun.</p>
+          </div>
+        </section>
+
+        <!-- PENUTUP: SEGEL LOGO + PERNYATAAN (TANPA TOMBOL) -->
+        <section class="k-close">
+          <div class="k-seal"><img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK"></div>
+          <h2>Satu nama, satu tujuan: mengolah pengetahuan jadi wawasan yang <em>mudah dipahami</em>.</h2>
+          <p>Itulah <span translate="no">INFOTRINK</span>. Kalau penasaran bentuk nyatanya, perjalanan mengenalnya bisa dilanjutkan lewat halaman lain di menu Mengenal INFOTRINK di bagian atas.</p>
+        </section>
+
+        <!-- FOOTER TIPIS SATU BARIS -->
+        <section class="k-foot">
+          <img class="icon" src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK">
+          <img class="text" src="Logo 3D Glossy INFOTRINK Kuning Biru.png" alt="INFOTRINK">
+          <span class="line">&copy; 2026 <span translate="no">INFOTRINK</span> &mdash; halaman pengenalan, bagian dari menu Mengenal INFOTRINK. Seluruh materi dikelola untuk kepentingan pengetahuan.</span>
+          <span class="r">Mengolah Pengetahuan Menjadi Wawasan Bermakna</span>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* Halaman ini adalah "Pengenalan INFOTRINK" - milik menu "Mengenal INFOTRINK" pada daftar isi.
+   Garis konektor daftar isi mengalir dari menu tersebut ke papan, dan sorotan nav menempel
+   pada menu tersebut saat tidak ada papan yang terbuka. Seluruh kartu pada papan seragam
+   memakai tautan "Buka Halaman". Isi halaman ini TIDAK memakai tombol klik apa pun -
+   navigasi hanya melalui menu di bagian atas. */
+var PAGE_MENU = "Mengenal INFOTRINK";
+/* Halaman diletakkan di folder utama situs (satu folder dengan index.html & gambar-gambar),
+   jadi semua alamat memakai codingan asli tanpa awalan folder - sama seperti index.html. */
+var BASE = "";
+
+var $ = function(s,c){ return (c||document).querySelector(s); };
+var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function brand(s){
+  var parts = String(s).split("INFOTRINK"), out = "";
+  for(var i=0;i<parts.length;i++){ out += esc(parts[i]); if(i<parts.length-1) out += '<span translate="no">INFOTRINK</span>'; }
+  return out;
+}
+
+var SUB_MENUS = {
+  Publikasi:{ description:"Pusat seluruh konten yang diterbitkan.", items:["Media Informasi & Penjelasan","Hasil Riset dan Penelitian","Kajian dan Analisis","Laporan & Catatan Perkembangan","Data dan Referensi","Gagasan & Konsep Pengembangan"] },
+  Informasi:{ description:"Pengelompokan informasi berdasarkan bidang.", items:["Media Digital","Pembangunan","Personal","Bidang lainnya"] },
+  Galeri:{ description:"Arsip visual dan dokumentasi.", items:["Dokumentasi riset","Dokumentasi media digital","Dokumentasi pembangunan","Dokumentasi personal","Visual dan infografis"] },
+  "Mengenal INFOTRINK":{ description:"Menjelaskan konsep dan keberadaan INFOTRINK sebagai sebuah wadah, bukan profil perusahaan atau lembaga.", items:["Pengenalan INFOTRINK","Latar Belakang","Tujuan dan Fungsi","Ruang Lingkup","Prinsip Pengelolaan"] }
+};
+var NAV_X = { Publikasi:910, Informasi:1000, Galeri:1085, "Mengenal INFOTRINK":1190 };
+/* Posisi papan daftar isi versi desktop (harus sama dengan .ov-box pada CSS) */
+var OV_LEFT = 60;
+var OV_TOP = 124;
+/* Ornamen ujung garis bervariasi per menu: [warna bead & aksen, warna cincin] */
+var OV_ACCENTS = {
+  "Publikasi":["#D9B45B","#0B6E6A"],
+  "Informasi":["#0B6E6A","#D9B45B"],
+  "Galeri":["#0B3B3A","#D9B45B"],
+  "Mengenal INFOTRINK":["#D9B45B","#0B3B3A"]
+};
+
+var state = { activeMenu:null, lastActiveMenu:null, scale:0, navPositions:{}, autoRO:null, measureRaf:0 };
+
+function renderOverlays(){
+  var host = $("[data-overlays]"); if(!host) return;
+  var html = "";
+  for(var menu in SUB_MENUS){
+    var data = SUB_MENUS[menu];
+    var x = NAV_X[menu] || 910;
+    var path = "M "+x+" 78 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP;
+    var cards = "";
+    var total = data.items.length;
+    for(var i=0;i<total;i++){
+      var itemTitle = data.items[i];
+      /* Delay buka berurutan dari kartu 1 ke terakhir (dimulai setelah papan & pembatas selesai) */
+      var openDelay = (1.88 + i*0.05).toFixed(2);
+      /* Delay tutup berurutan mundur dari kartu terakhir ke kartu 1 */
+      var closeDelay = ((total - 1 - i)*0.03).toFixed(2);
+      /* Semua kartu seragam: hanya kalimat "Buka Halaman" yang menjadi tautan ke halaman HTML-nya */
+      cards += '<div class="ov-card" style="--do:'+openDelay+'s;--dc:'+closeDelay+'s">'
+        + '<div>'
+        + '<div class="ov-card-top"><span class="ov-num">'+String(i+1).padStart(2,"0")+'</span></div>'
+        + '<div class="ov-title">'+brand(itemTitle)+'</div>'
+        + '</div>'
+        + '<a class="ov-status" href="'+BASE+'halaman/'+slug(menu)+'/'+slug(itemTitle)+'.html" title="Buka halaman '+esc(itemTitle)+'" aria-label="Buka halaman '+esc(itemTitle)+'">Buka Halaman &rarr;</a>'
+        + '</div>';
+    }
+    /* Tombol X baru muncul setelah kartu terakhir selesai: 1.88 + (n-1)*0.05 + 0.28 */
+    var xd = (1.88 + (total-1)*0.05 + 0.28).toFixed(2);
+    var acc = OV_ACCENTS[menu] || ["#D9B45B","#0B6E6A"];
+    html += '<div class="overlay-menu" data-menu="'+esc(menu)+'" style="--xd:'+xd+'s;--acc:'+acc[0]+';--acc2:'+acc[1]+'">'
+      + '<svg class="ov-svg" width="1280" height="720" aria-hidden="true">'
+      + '<circle class="ov-dot-start" cx="'+x+'" cy="78" r="5"></circle>'
+      + '<path class="ov-line" d="'+path+'" pathLength="1"></path>'
+      + '<path class="ov-accent" d="M '+OV_LEFT+' '+OV_TOP+' L '+(OV_LEFT+44)+' '+OV_TOP+'" pathLength="1"></path>'
+      + '<circle class="ov-halo" cx="'+OV_LEFT+'" cy="'+OV_TOP+'" r="16"></circle>'
+      + '<circle class="ov-ring" cx="'+OV_LEFT+'" cy="'+OV_TOP+'" r="9"></circle>'
+      + '<path class="ov-bead" d="M '+OV_LEFT+' '+(OV_TOP-6.5)+' L '+(OV_LEFT+6.5)+' '+OV_TOP+' L '+OV_LEFT+' '+(OV_TOP+6.5)+' L '+(OV_LEFT-6.5)+' '+OV_TOP+' Z"></path>'
+      + '</svg>'
+      + '<div class="ov-box">'
+      + '<div class="ov-head"><h2 class="ov-h2">'+brand(menu)+'</h2><p class="ov-desc">'+esc(data.description)+'</p></div>'
+      + '<div class="ov-divider"></div>'
+      + '<div class="ov-cards">'+cards+'</div>'
+      + '</div>'
+      + '<button class="ov-x" data-close aria-label="Tutup daftar isi">\u2715</button>'
+      + '</div>';
+  }
+  host.innerHTML = html;
+}
+
+function updateScale(){
+  if(window.innerWidth <= 768) return;
+  var el = $("#container"); if(!el) return;
+  state.scale = Math.max(el.clientWidth/1280, 0.5);
+}
+function applyZoom(){
+  if(window.innerWidth <= 768) return;
+  var c = $("#content"); if(c && state.scale>0) c.style.zoom = state.scale;
+}
+function measureContentHeight(){
+  if(window.innerWidth <= 768) return;
+  var c = $("#content"); if(!c) return;
+  /* Math.ceil mencegah celah sub-piksel di bawah halaman */
+  var h = Math.ceil(c.scrollHeight * state.scale);
+  if(h>0){ var w=$("#wrapper"); if(w) w.style.height = h+"px"; }
+}
+/* Tinggi halaman selalu menyesuaikan isi secara otomatis - termasuk saat browser
+   menerjemahkan teks (mis. mode terjemahan Mandarin), font selesai dimuat, gambar
+   termuat, atau konten dinamis berganti. Tanpa layar loading: penyesuaian berjalan
+   langsung dan senyap. */
+function setupAutoMeasure(){
+  if(window.innerWidth <= 768 || !window.ResizeObserver || state.autoRO) return;
+  var contentEl = $("#content"); if(!contentEl) return;
+  state.autoRO = new ResizeObserver(function(){
+    if(window.innerWidth <= 768) return;
+    if(state.measureRaf) cancelAnimationFrame(state.measureRaf);
+    state.measureRaf = requestAnimationFrame(function(){
+      state.measureRaf = 0;
+      measureContentHeight();
+      measureNavPositions();
+    });
+  });
+  state.autoRO.observe(contentEl);
+}
+function measureNavPositions(){
+  if(window.innerWidth <= 768) return;
+  var slide = $("[data-slide]"); if(!slide) return;
+  var sr = slide.getBoundingClientRect();
+  var sc = sr.width/1280; if(sc===0) return;
+  var pos = {};
+  $$("[data-nav]", slide).forEach(function(el){
+    var nKey = el.getAttribute("data-nav");
+    if(nKey){
+      var r = el.getBoundingClientRect();
+      pos[nKey] = (r.left + r.width/2 - sr.left)/sc;
+    }
+  });
+  state.navPositions = pos;
+  updateOverlayPositions();
+}
+function updateOverlayPositions(){
+  if(window.innerWidth <= 768) return;
+  var slide = $("[data-slide]"); if(!slide) return;
+  $$(".overlay-menu", slide).forEach(function(ov){
+    var key = ov.getAttribute("data-menu");
+    var x = (state.navPositions[key]!=null) ? state.navPositions[key] : (NAV_X[key] || 910);
+    var path = ov.querySelector("path"); if(path) path.setAttribute("d", "M "+x+" 78 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP);
+    var dot = ov.querySelector(".ov-dot-start"); if(dot) dot.setAttribute("cx", x);
+  });
+}
+
+function getOverlay(slide, item){
+  var list = $$(".overlay-menu", slide);
+  for(var i=0;i<list.length;i++){ if(list[i].getAttribute("data-menu")===item) return list[i]; }
+  return null;
+}
+/* Penanda nav kembali diaktifkan setelah seluruh animasi tutup selesai (~1.6s) */
+var NAV_AFTER_CLOSE_MS = 1600;
+var navHighlightTimer = null;
+function scheduleNavHighlight(){ clearTimeout(navHighlightTimer); navHighlightTimer = setTimeout(updateNavHighlight, NAV_AFTER_CLOSE_MS); }
+function cancelNavHighlight(){ clearTimeout(navHighlightTimer); navHighlightTimer = null; }
+function openMenu(item){
+  var slide = $("[data-slide]"); if(!slide) return;
+  if(state.activeMenu === item){ closeMenu(); return; }
+  if(state.activeMenu){ var old = getOverlay(slide, state.activeMenu); if(old) old.classList.remove("open"); }
+  /* Kembalikan gulungan ke puncak agar papan daftar isi yang terbuka di atas halaman
+     langsung terlihat utuh. */
+  var cont = $("#container"); if(cont) cont.scrollTop = 0;
+  measureNavPositions();
+  state.activeMenu = item; state.lastActiveMenu = item;
+  var ov = getOverlay(slide, item); if(ov) ov.classList.add("open");
+  slide.classList.add("menu-open");
+  document.body.classList.add("menu-locked");
+  cancelNavHighlight(); updateNavHighlight();
+}
+function closeMenu(){
+  if(!state.activeMenu) return;
+  var slide = $("[data-slide]");
+  if(slide){
+    var ov = getOverlay(slide, state.activeMenu); if(ov) ov.classList.remove("open");
+    slide.classList.remove("menu-open");
+  }
+  document.body.classList.remove("menu-locked");
+  state.activeMenu = null;
+  scheduleNavHighlight();
+}
+
+/* Slug untuk alamat halaman sub-menu - HARUS identik dengan slug() di generator halaman */
+function slug(s){
+  return String(s).toLowerCase().replace(/&/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+}
+
+/* Saat tidak ada papan terbuka, sorotan nav menempel pada menu milik halaman ini
+   ("Mengenal INFOTRINK"), bukan pada "Beranda" - karena halaman ini adalah
+   pengenalan-infotrink.html, bagian dari daftar isi menu tersebut. */
+function updateNavHighlight(){
+  $$(".nav-link").forEach(function(l){
+    var item = l.getAttribute("data-nav");
+    var on = state.activeMenu ? (state.activeMenu===item) : (item===PAGE_MENU);
+    l.classList.toggle("on", on);
+  });
+}
+
+function onClick(e){
+  var navEl = e.target.closest("[data-nav]");
+  if(navEl){
+    e.preventDefault();
+    openMenu(navEl.getAttribute("data-nav"));
+    return;
+  }
+  if(e.target.closest("[data-close]")){ e.preventDefault(); closeMenu(); return; }
+  var a = e.target.closest('a[href="#"]');
+  if(a) e.preventDefault();
+}
+function onKeydown(e){ if(e.key === "Escape") closeMenu(); }
+function onResize(){
+  if(window.innerWidth <= 768 || state.layoutFrame) return;
+  state.layoutFrame = requestAnimationFrame(function(){
+    state.layoutFrame = 0;
+    updateScale(); applyZoom(); measureContentHeight(); measureNavPositions();
+  });
+}
+
+function init(){
+  renderOverlays();
+  if(window.innerWidth > 768){
+    updateScale(); applyZoom();
+    requestAnimationFrame(function(){ measureContentHeight(); measureNavPositions(); });
+    setupAutoMeasure();
+  }
+  updateNavHighlight();
+  document.addEventListener("click", onClick);
+  document.addEventListener("keydown", onKeydown);
+  window.addEventListener("resize", onResize);
+  window.addEventListener("orientationchange", onResize);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
+  /* Daftar isi TIDAK terbuka sendiri saat halaman dimuat - hanya terbuka saat menunya
+     diklik. */
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+})();
+</script>
+<script src="proteksi-gambar.js" defer></script>
+</body>
+</html>
